@@ -1,64 +1,862 @@
--- 1. Tabella impostazioni sito (Logo e Video Hero)
-CREATE TABLE IF NOT EXISTS site_settings (
-  id INTEGER PRIMARY KEY DEFAULT 1,
-  logo_url TEXT DEFAULT '',
-  hero_video_url TEXT DEFAULT '',
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickFirma® | Loghi, Rebranding, Siti Web, QR Code & Marketing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            logo: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cyanBrand: '#00D2FF',
+            cyanDark: '#00B4DB',
+            darkAnthracite: '#0B0F19',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-white text-darkAnthracite antialiased selection:bg-cyanBrand selection:text-white">
 
--- Inserisce la riga iniziale di default
-INSERT INTO site_settings (id, logo_url, hero_video_url)
-VALUES (1, '', '')
-ON CONFLICT (id) DO NOTHING;
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo QuickFirma (5 click rapidi per aprire l'Admin) -->
+      <a href="#" id="logo-admin-trigger" class="flex items-center group select-none cursor-pointer" aria-label="QuickFirma Home">
+        <span id="header-logo-container" class="flex items-center"></span>
+      </a>
 
--- 2. Tabella Casi Studio (Portfolio)
-CREATE TABLE IF NOT EXISTS case_studies (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  title TEXT NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('logo', 'web', 'qr')),
-  description TEXT NOT NULL,
-  image_url TEXT DEFAULT '',
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#servizi" class="hover:text-cyanBrand transition">Servizi</a>
+        <a href="#metodo" class="hover:text-cyanBrand transition">Metodo</a>
+        <a href="#portfolio" class="hover:text-cyanBrand transition">Casi Studio</a>
+        <a href="#contatti" class="px-5 py-2.5 rounded-full bg-darkAnthracite text-white hover:bg-cyanBrand hover:text-darkAnthracite transition shadow-sm">
+          Richiedi bozza gratuita
+        </a>
+      </nav>
 
--- Inserisce 3 casi studio di esempio
-INSERT INTO case_studies (title, category, description, image_url)
-VALUES 
-  ('Osteria Brera Milano', 'logo', 'Logo e identità visiva completa per ristorante nel cuore di Brera.', ''),
-  ('Studio Nova Consulting', 'web', 'Sito web ad alta conversione con prenotazione consulenze online.', ''),
-  ('Kuro Sushi Lounge', 'qr', 'Menu digitale QR Code multilingua ottimizzato per smartphone.', '');
+      <!-- Mobile CTA -->
+      <a href="#contatti" class="md:hidden px-4 py-2 rounded-full bg-darkAnthracite text-white text-xs font-bold">
+        Inizia ora
+      </a>
+    </div>
+  </header>
 
--- 3. Tabella Richieste Clienti (Leads dal form contatti)
-CREATE TABLE IF NOT EXISTS leads (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  full_name TEXT NOT NULL,
-  contact TEXT NOT NULL,
-  service TEXT NOT NULL,
-  message TEXT DEFAULT '',
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
+  <!-- HERO SECTION -->
+  <section class="pt-36 pb-16 md:pt-44 md:pb-24 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyanBrand/10 text-cyanDark text-xs font-bold tracking-wide uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-cyanBrand animate-pulse"></span>
+        Agenzia Digitale & Branding
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-darkAnthracite mb-6">
+        Trasformiamo la tua attività in un <span class="text-cyanBrand">brand riconoscibile.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Progettiamo loghi iconici, siti web ad alta conversione, menu QR Code e campagne marketing per ristoranti, locali e aziende che vogliono crescere velocemente.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contatti" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cyanBrand text-darkAnthracite font-bold text-base hover:bg-cyanDark hover:text-white transition shadow-lg shadow-cyanBrand/25">
+          Prenota la tua bozza gratuita
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-100 text-darkAnthracite font-bold text-base hover:bg-slate-200 transition">
+          Esplora i lavori
+        </a>
+      </div>
 
--- 4. Abilita il Realtime sulle tabelle
-ALTER PUBLICATION supabase_realtime ADD TABLE site_settings;
-ALTER PUBLICATION supabase_realtime ADD TABLE case_studies;
-ALTER PUBLICATION supabase_realtime ADD TABLE leads;
+      <!-- PLAYER VIDEO HERO (Gestito in tempo reale su Supabase) -->
+      <div id="hero-video-wrapper" class="mt-14 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-darkAnthracite aspect-video relative hidden"></div>
+    </div>
+  </section>
 
--- 5. Abilita Row Level Security (RLS) con policy di accesso
-ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
-ALTER TABLE case_studies ENABLE ROW LEVEL SECURITY;
-ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
+  <!-- NUMERI CHIAVE -->
+  <section class="border-y border-slate-100 bg-slate-50/50 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">48h</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Prima bozza consegnata</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-cyanBrand">100%</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Design su misura</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">+3x</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Più richieste dal web</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">24/7</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Supporto dedicato</div>
+      </div>
+    </div>
+  </section>
 
--- Policy per site_settings (lettura e modifica pubblica per semplicità)
-CREATE POLICY "Allow public read site_settings" ON site_settings FOR SELECT USING (true);
-CREATE POLICY "Allow public update site_settings" ON site_settings FOR UPDATE USING (true);
+  <!-- SERVIZI -->
+  <section id="servizi" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-16">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Tutto quello che serve al tuo business.</h2>
+        <p class="text-slate-500 text-lg">Soluzioni rapide, moderne e pronte a farti fatturare di più fin dal primo giorno.</p>
+      </div>
 
--- Policy per case_studies (lettura, inserimento, modifica, eliminazione)
-CREATE POLICY "Allow public read case_studies" ON case_studies FOR SELECT USING (true);
-CREATE POLICY "Allow public insert case_studies" ON case_studies FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow public update case_studies" ON case_studies FOR UPDATE USING (true);
-CREATE POLICY "Allow public delete case_studies" ON case_studies FOR DELETE USING (true);
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Loghi & Rebranding</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Creiamo identità visive memorabili, pulite e registrabili. Ideali per lanciare una nuova attività o rinnovare un brand esistente.</p>
+        </div>
 
--- Policy per leads (chiunque può inviare, lettura per pannello admin)
-CREATE POLICY "Allow public insert leads" ON leads FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow public read leads" ON leads FOR SELECT USING (true);
-CREATE POLICY "Allow public delete leads" ON leads FOR DELETE USING (true);
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Siti Web Veloci</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Siti web moderni, responsive e ottimizzati per convertire visitatori in clienti paganti, pensati per aziende e ristoranti.</p>
+        </div>
+
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">QR Code & Menu Digitali</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">QR Code personalizzati e menu digitali eleganti per velocizzare il servizio ai tavoli, raccogliere recensioni e aggiornare i prezzi in un click.</p>
+        </div>
+
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group md:col-span-2 lg:col-span-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-darkAnthracite text-white">
+          <div class="max-w-2xl">
+            <span class="text-cyanBrand text-xs font-bold uppercase tracking-wider">Crescita & Visibilità</span>
+            <h3 class="text-2xl font-bold mt-2 mb-2">Marketing Locale & Acquisizione Clienti</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Ottimizzazione Google Maps, campagne social mirate e grafiche promozionali per portare nuovi clienti fisici e online direttamente alla tua attività.</p>
+          </div>
+          <a href="#contatti" class="shrink-0 px-6 py-3 rounded-full bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-white transition">
+            Parla con noi
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO IN 3 STEP -->
+  <section id="metodo" class="py-24 px-6 bg-slate-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Come lavoriamo.</h2>
+        <p class="text-slate-500 text-lg">Zero burocrazia, massima velocità e qualità da agenzia top tier.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">01</div>
+          <h3 class="text-xl font-bold mb-2">Brief & Analisi</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Ci racconti la tua attività in 5 minuti. Analizziamo i competitor e definiamo lo stile perfetto per il tuo target.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">02</div>
+          <h3 class="text-xl font-bold mb-2">Bozza & Design</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">In sole 48 ore ricevi la proposta visiva del tuo nuovo logo, sito web o menu QR Code. Affiniamo ogni dettaglio insieme.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">03</div>
+          <h3 class="text-xl font-bold mb-2">Lancio & Risultati</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Andiamo online con tutti i file pronti per stampa e web, pronti a convertire nuovi clienti dal primo giorno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / CASI STUDIO DINAMICO -->
+  <section id="portfolio" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">Casi Studio</h2>
+          <p class="text-slate-500 text-lg">Alcuni esempi di ciò che possiamo costruire per il tuo brand.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="portfolio-filters">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-darkAnthracite text-white transition">Tutti</button>
+          <button data-filter="logo" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Loghi</button>
+          <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Siti Web</button>
+          <button data-filter="qr" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">QR & Menu</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" id="portfolio-grid">
+        <div class="col-span-3 text-center py-12 text-slate-400">Caricamento casi studio...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI (Salvataggio reale su Supabase tabella `leads`) -->
+  <section id="contatti" class="py-24 px-6 bg-darkAnthracite text-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pronto a far decollare il tuo brand?</h2>
+        <p class="text-slate-400 text-lg">Scrivici ora e ricevi una bozza gratuita senza impegno entro 48 ore.</p>
+      </div>
+
+      <form id="contact-form" class="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-slate-300">Nome e Cognome</label>
+            <input type="text" id="lead-name" required placeholder="Es. Marco Rossi" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-slate-300">Email o WhatsApp</label>
+            <input type="text" id="lead-contact" required placeholder="Es. +39 333 1234567" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-slate-300">Di cosa hai bisogno?</label>
+          <select id="lead-service" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-white/10 text-white focus:outline-none focus:border-cyanBrand transition">
+            <option>Logo & Rebranding</option>
+            <option>Sito Web Aziendale / Ristorante</option>
+            <option>QR Code & Menu Digitale</option>
+            <option>Pacchetto Completo + Marketing</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-slate-300">Parlaci brevemente della tua attività</label>
+          <textarea id="lead-message" rows="4" placeholder="Nome del locale/azienda, città, obiettivi..." class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition"></textarea>
+        </div>
+        <button type="submit" id="lead-submit-btn" class="w-full py-4 rounded-xl bg-cyanBrand text-darkAnthracite font-extrabold text-base hover:bg-white transition cursor-pointer">
+          Richiedi la tua bozza gratuita
+        </button>
+        <p id="form-success" class="hidden text-center text-cyanBrand font-semibold text-sm pt-2">
+          Richiesta inviata! Ti contatteremo entro poche ore.
+        </p>
+        <p id="form-error" class="hidden text-center text-red-400 font-semibold text-sm pt-2">
+          Errore durante l'invio. Riprova tra poco.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black text-slate-400 py-10 px-6 border-t border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center" id="footer-logo-container"></div>
+      <div class="text-sm">© 2026 QuickFirma. Tutti i diritti riservati.</div>
+    </div>
+  </footer>
+
+  <!-- MODALE PASSWORD ADMIN -->
+  <div id="admin-pass-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-slate-100 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-darkAnthracite mb-1">Accesso Riservato</h3>
+      <p class="text-xs text-slate-500 mb-5">Inserisci la password per gestire il sito.</p>
+      <form id="admin-pass-form" class="space-y-3">
+        <input type="password" id="admin-pass-input" placeholder="Password" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-center text-lg tracking-widest focus:outline-none focus:border-cyanBrand" />
+        <p id="admin-pass-error" class="hidden text-xs font-bold text-red-500">Password errata. Riprova.</p>
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="cancel-pass-btn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-darkAnthracite text-white font-bold text-sm hover:bg-cyanBrand hover:text-darkAnthracite transition">Entra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE ADMIN CON SUPABASE REALTIME -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+      <div class="sticky top-0 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-xl font-extrabold text-darkAnthracite flex items-center gap-2">
+            Pannello Gestione QuickFirma
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Realtime Live</span>
+          </h3>
+          <p class="text-xs text-slate-500">Collegato a Supabase • Modifica logo, video, casi studio e visualizza i clienti.</p>
+        </div>
+        <button id="close-admin-btn" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-8">
+        <!-- Sezione 1: Richieste Clienti (Leads) -->
+        <div class="bg-cyanBrand/5 p-5 rounded-2xl border border-cyanBrand/20">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark">1. Richieste Clienti (Leads)</h4>
+            <span id="leads-count-badge" class="px-2.5 py-0.5 rounded-full bg-cyanBrand text-darkAnthracite text-xs font-extrabold">0</span>
+          </div>
+          <div id="admin-leads-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+            <p class="text-xs text-slate-400">Caricamento richieste...</p>
+          </div>
+        </div>
+
+        <!-- Sezione 2: Logo del Sito -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">2. Logo del Sito</h4>
+          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo dal dispositivo oppure incolla un URL. Si aggiorna su Supabase in tempo reale.</p>
+          <div class="space-y-3">
+            <div class="flex items-center justify-center p-4 rounded-xl bg-white border border-slate-200 min-h-[72px]" id="admin-logo-preview"></div>
+            <input type="url" id="admin-logo-url" placeholder="https://esempio.com/logo.png (opzionale)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <input type="file" id="admin-logo-file" accept="image/*" class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
+              <div class="flex gap-2">
+                <button id="save-logo-btn" type="button" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Logo</button>
+                <button id="reset-logo-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Originale</button>
+              </div>
+            </div>
+            <p id="logo-save-msg" class="hidden text-xs font-bold text-emerald-600">Logo salvato su Supabase!</p>
+          </div>
+        </div>
+
+        <!-- Sezione 3: Video Hero -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">3. Video Banner Principale</h4>
+          <p class="text-xs text-slate-500 mb-3">Incolla un link YouTube (es. https://www.youtube.com/watch?v=...) oppure un link diretto a un file .mp4.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="admin-video-url" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
+            <button id="save-video-btn" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Video</button>
+            <button id="remove-video-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Rimuovi</button>
+          </div>
+          <p id="video-save-msg" class="hidden text-xs font-bold text-emerald-600 mt-2">Video aggiornato su Supabase!</p>
+        </div>
+
+        <!-- Sezione 4: Aggiungi / Modifica Caso Studio -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3" id="case-form-title">4. Aggiungi Caso Studio</h4>
+          <form id="admin-case-form" class="space-y-3">
+            <input type="hidden" id="case-id" />
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nome / Titolo</label>
+                <input type="text" id="case-title" required placeholder="Es. Osteria Brera Milano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Categoria</label>
+                <select id="case-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand">
+                  <option value="logo">Logo & Rebranding</option>
+                  <option value="web">Sito Web</option>
+                  <option value="qr">QR Code & Menu</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Descrizione breve</label>
+              <textarea id="case-desc" rows="2" required placeholder="Es. Nuova identità visiva e menu digitale QR." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Immagine (URL oppure carica dal dispositivo)</label>
+              <input type="url" id="case-image-url" placeholder="https://esempio.com/immagine.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand mb-2" />
+              <input type="file" id="case-image-file" accept="image/*" class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" id="save-case-btn" class="px-5 py-2.5 rounded-xl bg-darkAnthracite text-white font-bold text-sm hover:bg-cyanBrand hover:text-darkAnthracite transition">Salva Caso Studio</button>
+              <button type="button" id="cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Annulla modifica</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sezione 5: Elenco Casi Studio esistenti -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Casi Studio Attuali</h4>
+          <div id="admin-cases-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT SUPABASE REALTIME + LOGICA SITO -->
+  <script>
+    // Configurazione Supabase (già collegata al tuo progetto)
+    const SUPABASE_URL = 'https://crnnbhscgdeaoxqjqwlp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_UEcJmjO4BPUBOxqF8ogHYA_LmEZh6ZL';
+    const STORAGE_BUCKET = 'quickfirma-media';
+    const ADMIN_PASSWORD = '0000';
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const DEFAULT_LOGO_SVG = (heightClass) => `
+      <svg viewBox="0 0 280 62" class="${heightClass} w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
+        <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
+        <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
+      </svg>
+    `;
+
+    let siteSettings = { logo_url: '', hero_video_url: '' };
+    let casesCache = [];
+    let leadsCache = [];
+    let currentFilter = 'all';
+
+    // --- HELPER: Upload file su Supabase Storage con fallback Base64 ---
+    async function uploadImageOrBase64(file, folder) {
+      const ext = file.name.split('.').pop() || 'png';
+      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      try {
+        const { error } = await db.storage.from(STORAGE_BUCKET).upload(filePath, file, { upsert: true });
+        if (!error) {
+          const { data } = db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+          if (data && data.publicUrl) return data.publicUrl;
+        }
+      } catch (e) {
+        console.warn('Storage upload fallback to Base64:', e);
+      }
+      // Fallback: converti in Base64 se il bucket non è ancora creato
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- RENDER LOGO ---
+    function renderLogos() {
+      const savedLogo = siteSettings.logo_url || '';
+      const headerContainer = document.getElementById('header-logo-container');
+      const footerContainer = document.getElementById('footer-logo-container');
+      const previewContainer = document.getElementById('admin-logo-preview');
+      const urlInput = document.getElementById('admin-logo-url');
+
+      if (savedLogo) {
+        headerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-10 sm:h-11 w-auto max-w-[210px] object-contain" />`;
+        footerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-8 w-auto max-w-[180px] object-contain" />`;
+        previewContainer.innerHTML = `<img src="${savedLogo}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
+        urlInput.value = savedLogo.startsWith('data:') ? '' : savedLogo;
+      } else {
+        headerContainer.innerHTML = DEFAULT_LOGO_SVG('h-10 sm:h-11');
+        footerContainer.innerHTML = DEFAULT_LOGO_SVG('h-8');
+        previewContainer.innerHTML = DEFAULT_LOGO_SVG('h-11');
+        urlInput.value = '';
+      }
+    }
+
+    // --- RENDER VIDEO HERO ---
+    function getYouTubeEmbed(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+    }
+
+    function renderHeroVideo() {
+      const url = siteSettings.hero_video_url || '';
+      const wrapper = document.getElementById('hero-video-wrapper');
+      document.getElementById('admin-video-url').value = url;
+
+      if (!url.trim()) {
+        wrapper.classList.add('hidden');
+        wrapper.innerHTML = '';
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      const ytEmbed = getYouTubeEmbed(url);
+      if (ytEmbed) {
+        wrapper.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        wrapper.innerHTML = `<video src="${url}" controls class="w-full h-full object-cover"></video>`;
+      }
+    }
+
+    // --- RENDER CASI STUDIO ---
+    function getCategoryLabel(cat) {
+      if (cat === 'logo') return 'Logo & Rebranding';
+      if (cat === 'web') return 'Sito Web';
+      if (cat === 'qr') return 'QR Code & Menu';
+      return cat;
+    }
+
+    function getGradient(cat) {
+      if (cat === 'logo') return 'from-darkAnthracite to-slate-800';
+      if (cat === 'web') return 'from-cyanBrand to-blue-600';
+      return 'from-slate-900 to-cyan-900';
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = currentFilter === 'all' ? casesCache : casesCache.filter(c => c.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-400">Nessun caso studio presente in questa categoria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl hover:border-cyanBrand transition">
+          <div class="h-56 w-full overflow-hidden bg-gradient-to-br ${getGradient(c.category)} flex items-center justify-center relative">
+            ${c.image_url
+              ? `<img src="${c.image_url}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+              : `<span class="text-white text-2xl font-extrabold tracking-tight px-6 text-center group-hover:scale-105 transition duration-500">${c.title}</span>`
+            }
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-bold text-cyanDark uppercase">${getCategoryLabel(c.category)}</span>
+            <h3 class="text-lg font-bold mt-1 text-darkAnthracite">${c.title}</h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">${c.description}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminCases() {
+      const list = document.getElementById('admin-cases-list');
+      if (casesCache.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400">Nessun caso studio salvato.</p>`;
+        return;
+      }
+      list.innerHTML = casesCache.map(c => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-slate-400">
+              ${c.image_url ? `<img src="${c.image_url}" class="w-full h-full object-cover"/>` : c.category.toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-darkAnthracite truncate">${c.title}</div>
+              <div class="text-xs text-slate-500 truncate">${getCategoryLabel(c.category)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editCase('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cyanBrand/20 text-xs font-bold text-darkAnthracite">Modifica</button>
+            <button onclick="deleteCase('${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600">Elimina</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- RENDER LEADS (RICHIESTE CLIENTI) ---
+    function renderAdminLeads() {
+      const list = document.getElementById('admin-leads-list');
+      const badge = document.getElementById('leads-count-badge');
+      badge.textContent = leadsCache.length;
+
+      if (leadsCache.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400">Nessuna richiesta ricevuta ancora.</p>`;
+        return;
+      }
+
+      list.innerHTML = leadsCache.map(l => {
+        const dateStr = new Date(l.created_at).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+        return `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-darkAnthracite">${l.full_name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyanBrand/10 text-cyanDark">${l.service}</span>
+                <span class="text-[10px] text-slate-400">${dateStr}</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-700 mt-0.5">${l.contact}</div>
+              ${l.message ? `<p class="text-xs text-slate-500 mt-1">${l.message}</p>` : ''}
+            </div>
+            <button onclick="deleteLead('${l.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-600">Elimina</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- CARICAMENTO INIZIALE DA SUPABASE ---
+    async function loadAllData() {
+      // 1. Settings
+      const { data: settingsData } = await db.from('site_settings').select('*').eq('id', 1).single();
+      if (settingsData) {
+        siteSettings = settingsData;
+        renderLogos();
+        renderHeroVideo();
+      } else {
+        renderLogos();
+      }
+
+      // 2. Casi Studio
+      const { data: casesData } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
+      if (casesData) {
+        casesCache = casesData;
+        renderPortfolio();
+        renderAdminCases();
+      }
+
+      // 3. Leads
+      const { data: leadsData } = await db.from('leads').select('*').order('created_at', { ascending: false });
+      if (leadsData) {
+        leadsCache = leadsData;
+        renderAdminLeads();
+      }
+    }
+
+    // --- SOTTOSCRIZIONI REALTIME SUPABASE ---
+    function subscribeRealtime() {
+      db.channel('quickfirma-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, (payload) => {
+          if (payload.new) {
+            siteSettings = payload.new;
+            renderLogos();
+            renderHeroVideo();
+          }
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'case_studies' }, async () => {
+          const { data } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
+          if (data) { casesCache = data; renderPortfolio(); renderAdminCases(); }
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'leads' }, async () => {
+          const { data } = await db.from('leads').select('*').order('created_at', { ascending: false });
+          if (data) { leadsCache = data; renderAdminLeads(); }
+        })
+        .subscribe();
+    }
+
+    // --- AZIONI ADMIN: LOGO ---
+    function flashMsg(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    document.getElementById('admin-logo-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('admin-logo-preview').innerHTML = `<img src="${ev.target.result}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('save-logo-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('save-logo-btn');
+      const fileInput = document.getElementById('admin-logo-file');
+      const urlInput = document.getElementById('admin-logo-url').value.trim();
+      btn.textContent = 'Salvataggio...';
+      btn.disabled = true;
+
+      let finalUrl = urlInput;
+      if (fileInput.files && fileInput.files[0]) {
+        finalUrl = await uploadImageOrBase64(fileInput.files[0], 'logos');
+      }
+
+      if (finalUrl) {
+        const { error } = await db.from('site_settings').update({ logo_url: finalUrl, updated_at: new Date().toISOString() }).eq('id', 1);
+        if (!error) {
+          siteSettings.logo_url = finalUrl;
+          fileInput.value = '';
+          renderLogos();
+          flashMsg('logo-save-msg');
+        }
+      }
+      btn.textContent = 'Salva Logo';
+      btn.disabled = false;
+    });
+
+    document.getElementById('reset-logo-btn').addEventListener('click', async () => {
+      await db.from('site_settings').update({ logo_url: '', updated_at: new Date().toISOString() }).eq('id', 1);
+      siteSettings.logo_url = '';
+      document.getElementById('admin-logo-file').value = '';
+      renderLogos();
+    });
+
+    // --- AZIONI ADMIN: VIDEO HERO ---
+    document.getElementById('save-video-btn').addEventListener('click', async () => {
+      const val = document.getElementById('admin-video-url').value.trim();
+      const { error } = await db.from('site_settings').update({ hero_video_url: val, updated_at: new Date().toISOString() }).eq('id', 1);
+      if (!error) {
+        siteSettings.hero_video_url = val;
+        renderHeroVideo();
+        flashMsg('video-save-msg');
+      }
+    });
+
+    document.getElementById('remove-video-btn').addEventListener('click', async () => {
+      const { error } = await db.from('site_settings').update({ hero_video_url: '', updated_at: new Date().toISOString() }).eq('id', 1);
+      if (!error) {
+        siteSettings.hero_video_url = '';
+        renderHeroVideo();
+      }
+    });
+
+    // --- AZIONI ADMIN: CASI STUDIO ---
+    window.editCase = function(id) {
+      const c = casesCache.find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('case-id').value = c.id;
+      document.getElementById('case-title').value = c.title;
+      document.getElementById('case-category').value = c.category;
+      document.getElementById('case-desc').value = c.description;
+      document.getElementById('case-image-url').value = (c.image_url || '').startsWith('data:') ? '' : (c.image_url || '');
+      document.getElementById('case-form-title').textContent = '4. Modifica Caso Studio';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    };
+
+    window.deleteCase = async function(id) {
+      if (!confirm('Vuoi eliminare questo caso studio?')) return;
+      await db.from('case_studies').delete().eq('id', id);
+      casesCache = casesCache.filter(item => item.id !== id);
+      renderPortfolio();
+      renderAdminCases();
+    };
+
+    window.deleteLead = async function(id) {
+      if (!confirm('Vuoi eliminare questa richiesta?')) return;
+      await db.from('leads').delete().eq('id', id);
+      leadsCache = leadsCache.filter(item => item.id !== id);
+      renderAdminLeads();
+    };
+
+    function resetCaseForm() {
+      document.getElementById('admin-case-form').reset();
+      document.getElementById('case-id').value = '';
+      document.getElementById('case-form-title').textContent = '4. Aggiungi Caso Studio';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetCaseForm);
+
+    document.getElementById('admin-case-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('save-case-btn');
+      saveBtn.textContent = 'Salvataggio...';
+      saveBtn.disabled = true;
+
+      const id = document.getElementById('case-id').value;
+      const title = document.getElementById('case-title').value.trim();
+      const category = document.getElementById('case-category').value;
+      const description = document.getElementById('case-desc').value.trim();
+      const urlInput = document.getElementById('case-image-url').value.trim();
+      const fileInput = document.getElementById('case-image-file');
+
+      let finalImage = urlInput;
+      if (fileInput.files && fileInput.files[0]) {
+        finalImage = await uploadImageOrBase64(fileInput.files[0], 'cases');
+      }
+
+      if (id) {
+        const existing = casesCache.find(c => c.id === id);
+        await db.from('case_studies').update({
+          title,
+          category,
+          description,
+          image_url: finalImage || (existing ? existing.image_url : '')
+        }).eq('id', id);
+      } else {
+        await db.from('case_studies').insert([{
+          title,
+          category,
+          description,
+          image_url: finalImage || ''
+        }]);
+      }
+
+      const { data } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
+      if (data) { casesCache = data; renderPortfolio(); renderAdminCases(); }
+      resetCaseForm();
+      saveBtn.textContent = 'Salva Caso Studio';
+      saveBtn.disabled = false;
+    });
+
+    // --- FORM CONTATTI -> SUPABASE `leads` ---
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('lead-submit-btn');
+      const successEl = document.getElementById('form-success');
+      const errorEl = document.getElementById('form-error');
+      successEl.classList.add('hidden');
+      errorEl.classList.add('hidden');
+      btn.textContent = 'Invio in corso...';
+      btn.disabled = true;
+
+      const { error } = await db.from('leads').insert([{
+        full_name: document.getElementById('lead-name').value.trim(),
+        contact: document.getElementById('lead-contact').value.trim(),
+        service: document.getElementById('lead-service').value,
+        message: document.getElementById('lead-message').value.trim()
+      }]);
+
+      if (error) {
+        errorEl.classList.remove('hidden');
+      } else {
+        successEl.classList.remove('hidden');
+        e.target.reset();
+      }
+      btn.textContent = 'Richiedi la tua bozza gratuita';
+      btn.disabled = false;
+    });
+
+    // --- TRIGGER SEGRETO: 5 click sul logo ---
+    let logoClicks = 0;
+    let logoClickTimer = null;
+    const logoTrigger = document.getElementById('logo-admin-trigger');
+    const passModal = document.getElementById('admin-pass-modal');
+    const passForm = document.getElementById('admin-pass-form');
+    const passInput = document.getElementById('admin-pass-input');
+    const passError = document.getElementById('admin-pass-error');
+    const adminModal = document.getElementById('admin-modal');
+
+    logoTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        passInput.value = '';
+        passError.classList.add('hidden');
+        passModal.classList.remove('hidden');
+        setTimeout(() => passInput.focus(), 50);
+      } else {
+        logoClickTimer = setTimeout(() => { logoClicks = 0; }, 2500);
+      }
+    });
+
+    document.getElementById('cancel-pass-btn').addEventListener('click', () => passModal.classList.add('hidden'));
+    passModal.addEventListener('click', (e) => { if (e.target === passModal) passModal.classList.add('hidden'); });
+
+    passForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (passInput.value === ADMIN_PASSWORD) {
+        passModal.classList.add('hidden');
+        adminModal.classList.remove('hidden');
+        await loadAllData();
+      } else {
+        passError.classList.remove('hidden');
+        passInput.value = '';
+        passInput.focus();
+      }
+    });
+
+    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
+
+    // --- FILTRI PORTFOLIO ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-darkAnthracite', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        btn.classList.add('bg-darkAnthracite', 'text-white');
+        btn.classList.remove('bg-slate-100', 'text-slate-600');
+        currentFilter = btn.dataset.filter;
+        renderPortfolio();
+      });
+    });
+
+    // --- AVVIO ---
+    renderLogos();
+    loadAllData();
+    subscribeRealtime();
+  </script>
+</body>
+</html>
