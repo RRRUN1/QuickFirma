@@ -40,7 +40,7 @@
 
   <!-- NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-6 min-h-20 py-2 flex items-center justify-between">
       <a href="#" id="logo-admin-trigger" class="flex items-center group select-none cursor-pointer" aria-label="QuickFirma Home">
         <span id="header-logo-container" class="flex items-center"></span>
       </a>
@@ -284,7 +284,7 @@
             Pannello Gestione QuickFirma
             <span id="db-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Realtime Live</span>
           </h3>
-          <p class="text-xs text-slate-500">Collegato a Supabase • Modifica logo, video, casi studio e visualizza i clienti.</p>
+          <p class="text-xs text-slate-500">Collegato a Supabase • Modifica logo, dimensione, video, casi studio e visualizza i clienti.</p>
         </div>
         <button id="close-admin-btn" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -303,12 +303,27 @@
           </div>
         </div>
 
-        <!-- Sezione 2: Logo del Sito -->
+        <!-- Sezione 2: Logo del Sito + Levetta Dimensione -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
           <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">2. Logo del Sito</h4>
-          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo dal dispositivo oppure incolla un URL.</p>
-          <div class="space-y-3">
-            <div class="flex items-center justify-center p-4 rounded-xl bg-white border border-slate-200 min-h-[72px]" id="admin-logo-preview"></div>
+          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo dal dispositivo oppure incolla un URL, poi regola la dimensione con la levetta.</p>
+          <div class="space-y-4">
+            <div class="flex items-center justify-center p-4 rounded-xl bg-white border border-slate-200 min-h-[84px] overflow-hidden" id="admin-logo-preview"></div>
+
+            <!-- LEVETTA REGOLABILE DIMENSIONE LOGO -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <div class="flex items-center justify-between mb-2">
+                <label for="admin-logo-size" class="text-xs font-bold text-darkAnthracite">Dimensione Logo</label>
+                <span id="admin-logo-size-label" class="text-xs font-extrabold text-cyanDark bg-cyanBrand/10 px-2.5 py-0.5 rounded-full">44 px</span>
+              </div>
+              <input type="range" id="admin-logo-size" min="28" max="96" step="2" value="44" class="w-full accent-cyanBrand cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <span>Piccolo (28px)</span>
+                <span>Medio (44px)</span>
+                <span>Grande (96px)</span>
+              </div>
+            </div>
+
             <input type="url" id="admin-logo-url" placeholder="https://esempio.com/logo.png (opzionale)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <input type="file" id="admin-logo-file" accept="image/*" class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
@@ -322,7 +337,7 @@
           </div>
         </div>
 
-        <!-- Sezione 3: Video Hero (URL + Upload diretto dal dispositivo) -->
+        <!-- Sezione 3: Video Hero -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
           <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">3. Video Banner Principale</h4>
           <p class="text-xs text-slate-500 mb-3">Carica un video direttamente dal tuo dispositivo (MP4, MOV, WebM) oppure incolla un link YouTube / .mp4.</p>
@@ -385,7 +400,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT SUPABASE + UPLOAD VIDEO/IMMAGINI + FALLBACK LOCALE -->
+  <!-- SCRIPT SUPABASE + SLIDER LOGO + UPLOAD VIDEO/IMMAGINI -->
   <script>
     const SUPABASE_URL = 'https://crnnbhscgdeaoxqjqwlp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UEcJmjO4BPUBOxqF8ogHYA_LmEZh6ZL';
@@ -394,8 +409,8 @@
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const DEFAULT_LOGO_SVG = (heightClass) => `
-      <svg viewBox="0 0 280 62" class="${heightClass} w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+    const DEFAULT_LOGO_SVG = (heightPx) => `
+      <svg viewBox="0 0 280 62" style="height: ${heightPx}px;" class="w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
         <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
@@ -404,8 +419,9 @@
       </svg>
     `;
 
-    // Carica prima da localStorage così la pagina è subito pronta
-    let siteSettings = JSON.parse(localStorage.getItem('qf_settings') || '{"logo_url":"","hero_video_url":""}');
+    let siteSettings = JSON.parse(localStorage.getItem('qf_settings') || '{"logo_url":"","hero_video_url":"","logo_size":44}');
+    if (!siteSettings.logo_size) siteSettings.logo_size = 44;
+
     let casesCache = JSON.parse(localStorage.getItem('qf_cases') || '[]');
     let leadsCache = [];
     let currentFilter = 'all';
@@ -423,7 +439,6 @@
       if (el) el.classList.add('hidden');
     }
 
-    // Upload su Supabase Storage con timeout e fallback Base64 per immagini piccole
     async function uploadMediaFile(file, folder) {
       const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
       const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
@@ -446,7 +461,6 @@
         console.warn('Storage error, fallback:', e);
       }
 
-      // Per le immagini usa Base64 come fallback se lo Storage non ha le policy pronte
       if (file.type.startsWith('image/')) {
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -460,24 +474,36 @@
       throw new Error('Per i video crea il bucket pubblico "quickfirma-media" su Supabase Storage con policy di upload.');
     }
 
-    function renderLogos() {
-      const savedLogo = siteSettings.logo_url || '';
+    function applyLogoSize(sizePx, previewOverrideUrl = null) {
+      const heightPx = Math.max(28, Math.min(96, parseInt(sizePx, 10) || 44));
+      const footerHeightPx = Math.max(24, Math.round(heightPx * 0.72));
+      const savedLogo = previewOverrideUrl || siteSettings.logo_url || '';
+
       const headerContainer = document.getElementById('header-logo-container');
       const footerContainer = document.getElementById('footer-logo-container');
       const previewContainer = document.getElementById('admin-logo-preview');
-      const urlInput = document.getElementById('admin-logo-url');
+      const slider = document.getElementById('admin-logo-size');
+      const label = document.getElementById('admin-logo-size-label');
+
+      slider.value = heightPx;
+      label.textContent = `${heightPx} px`;
 
       if (savedLogo) {
-        headerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-10 sm:h-11 w-auto max-w-[210px] object-contain" />`;
-        footerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-8 w-auto max-w-[180px] object-contain" />`;
-        previewContainer.innerHTML = `<img src="${savedLogo}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
-        urlInput.value = savedLogo.startsWith('data:') ? '' : savedLogo;
+        headerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" style="height: ${heightPx}px;" class="w-auto max-w-[320px] object-contain" />`;
+        footerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" style="height: ${footerHeightPx}px;" class="w-auto max-w-[240px] object-contain" />`;
+        previewContainer.innerHTML = `<img src="${savedLogo}" alt="Anteprima Logo" style="height: ${heightPx}px;" class="w-auto max-w-full object-contain" />`;
       } else {
-        headerContainer.innerHTML = DEFAULT_LOGO_SVG('h-10 sm:h-11');
-        footerContainer.innerHTML = DEFAULT_LOGO_SVG('h-8');
-        previewContainer.innerHTML = DEFAULT_LOGO_SVG('h-11');
-        urlInput.value = '';
+        headerContainer.innerHTML = DEFAULT_LOGO_SVG(heightPx);
+        footerContainer.innerHTML = DEFAULT_LOGO_SVG(footerHeightPx);
+        previewContainer.innerHTML = DEFAULT_LOGO_SVG(heightPx);
       }
+    }
+
+    function renderLogos() {
+      const savedLogo = siteSettings.logo_url || '';
+      const urlInput = document.getElementById('admin-logo-url');
+      urlInput.value = savedLogo.startsWith('data:') ? '' : savedLogo;
+      applyLogoSize(siteSettings.logo_size || 44);
     }
 
     function getYouTubeEmbed(url) {
@@ -604,7 +630,11 @@
       try {
         const { data: settingsData, error: sErr } = await db.from('site_settings').select('*').eq('id', 1).maybeSingle();
         if (!sErr && settingsData) {
-          siteSettings = settingsData;
+          siteSettings = {
+            ...siteSettings,
+            ...settingsData,
+            logo_size: settingsData.logo_size || siteSettings.logo_size || 44
+          };
           localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
         }
       } catch (e) { console.warn('Errore lettura site_settings:', e); }
@@ -634,7 +664,11 @@
       db.channel('quickfirma-realtime')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, (payload) => {
           if (payload.new) {
-            siteSettings = payload.new;
+            siteSettings = {
+              ...siteSettings,
+              ...payload.new,
+              logo_size: payload.new.logo_size || siteSettings.logo_size || 44
+            };
             localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
             renderLogos();
             renderHeroVideo();
@@ -656,41 +690,52 @@
         .subscribe();
     }
 
-    // --- SALVATAGGIO LOGO ---
+    // --- ANTEPRIMA LIVE SLIDER LOGO ---
+    let tempPreviewDataUrl = null;
+    document.getElementById('admin-logo-size').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10) || 44;
+      applyLogoSize(val, tempPreviewDataUrl);
+    });
+
     document.getElementById('admin-logo-file').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        document.getElementById('admin-logo-preview').innerHTML = `<img src="${ev.target.result}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
+        tempPreviewDataUrl = ev.target.result;
+        applyLogoSize(document.getElementById('admin-logo-size').value, tempPreviewDataUrl);
       };
       reader.readAsDataURL(file);
     });
 
+    // --- SALVATAGGIO LOGO E DIMENSIONE ---
     document.getElementById('save-logo-btn').addEventListener('click', async () => {
       const btn = document.getElementById('save-logo-btn');
       const fileInput = document.getElementById('admin-logo-file');
       const urlInput = document.getElementById('admin-logo-url').value.trim();
+      const newSize = parseInt(document.getElementById('admin-logo-size').value, 10) || 44;
       hideStatus('logo-save-msg');
       hideStatus('logo-err-msg');
       btn.textContent = 'Salvataggio...';
       btn.disabled = true;
 
       try {
-        let finalUrl = urlInput;
+        let finalUrl = urlInput || siteSettings.logo_url || '';
         if (fileInput.files && fileInput.files[0]) {
           const res = await uploadMediaFile(fileInput.files[0], 'logos');
           finalUrl = res.url;
         }
-        if (!finalUrl) throw new Error('Seleziona un file o inserisci un URL.');
 
         siteSettings.logo_url = finalUrl;
+        siteSettings.logo_size = newSize;
+        tempPreviewDataUrl = null;
         localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
         renderLogos();
 
         const { error } = await db.from('site_settings').upsert({
           id: 1,
           logo_url: finalUrl,
+          logo_size: newSize,
           hero_video_url: siteSettings.hero_video_url || '',
           updated_at: new Date().toISOString()
         });
@@ -699,7 +744,7 @@
           showStatus('logo-err-msg', 'Salvato in locale, errore Supabase: ' + error.message, true);
         } else {
           fileInput.value = '';
-          showStatus('logo-save-msg', 'Logo salvato su Supabase in tempo reale!');
+          showStatus('logo-save-msg', `Logo e dimensione (${newSize}px) salvati su Supabase!`);
         }
       } catch (err) {
         showStatus('logo-err-msg', err.message, true);
@@ -711,18 +756,21 @@
 
     document.getElementById('reset-logo-btn').addEventListener('click', async () => {
       siteSettings.logo_url = '';
+      siteSettings.logo_size = 44;
+      tempPreviewDataUrl = null;
       localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
       document.getElementById('admin-logo-file').value = '';
       renderLogos();
       await db.from('site_settings').upsert({
         id: 1,
         logo_url: '',
+        logo_size: 44,
         hero_video_url: siteSettings.hero_video_url || '',
         updated_at: new Date().toISOString()
       });
     });
 
-    // --- SALVATAGGIO VIDEO HERO (File dal dispositivo o URL) ---
+    // --- SALVATAGGIO VIDEO HERO ---
     document.getElementById('save-video-btn').addEventListener('click', async () => {
       const btn = document.getElementById('save-video-btn');
       const fileInput = document.getElementById('admin-video-file');
@@ -747,6 +795,7 @@
         const { error } = await db.from('site_settings').upsert({
           id: 1,
           logo_url: siteSettings.logo_url || '',
+          logo_size: siteSettings.logo_size || 44,
           hero_video_url: finalUrl,
           updated_at: new Date().toISOString()
         });
@@ -773,6 +822,7 @@
       await db.from('site_settings').upsert({
         id: 1,
         logo_url: siteSettings.logo_url || '',
+        logo_size: siteSettings.logo_size || 44,
         hero_video_url: '',
         updated_at: new Date().toISOString()
       });
