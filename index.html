@@ -41,7 +41,6 @@
   <!-- NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo QuickFirma (5 click rapidi per aprire l'Admin) -->
       <a href="#" id="logo-admin-trigger" class="flex items-center group select-none cursor-pointer" aria-label="QuickFirma Home">
         <span id="header-logo-container" class="flex items-center"></span>
       </a>
@@ -55,7 +54,6 @@
         </a>
       </nav>
 
-      <!-- Mobile CTA -->
       <a href="#contatti" class="md:hidden px-4 py-2 rounded-full bg-darkAnthracite text-white text-xs font-bold">
         Inizia ora
       </a>
@@ -84,7 +82,7 @@
         </a>
       </div>
 
-      <!-- PLAYER VIDEO HERO (Gestito in tempo reale su Supabase) -->
+      <!-- PLAYER VIDEO HERO -->
       <div id="hero-video-wrapper" class="mt-14 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-darkAnthracite aspect-video relative hidden"></div>
     </div>
   </section>
@@ -185,7 +183,7 @@
     </div>
   </section>
 
-  <!-- PORTFOLIO / CASI STUDIO DINAMICO -->
+  <!-- PORTFOLIO / CASI STUDIO -->
   <section id="portfolio" class="py-24 px-6">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -207,7 +205,7 @@
     </div>
   </section>
 
-  <!-- CONTATTI (Salvataggio reale su Supabase tabella `leads`) -->
+  <!-- CONTATTI -->
   <section id="contatti" class="py-24 px-6 bg-darkAnthracite text-white">
     <div class="max-w-4xl mx-auto">
       <div class="text-center mb-12">
@@ -245,9 +243,7 @@
         <p id="form-success" class="hidden text-center text-cyanBrand font-semibold text-sm pt-2">
           Richiesta inviata! Ti contatteremo entro poche ore.
         </p>
-        <p id="form-error" class="hidden text-center text-red-400 font-semibold text-sm pt-2">
-          Errore durante l'invio. Riprova tra poco.
-        </p>
+        <p id="form-error" class="hidden text-center text-red-400 font-semibold text-sm pt-2"></p>
       </form>
     </div>
   </section>
@@ -279,14 +275,14 @@
     </div>
   </div>
 
-  <!-- MODALE ADMIN CON SUPABASE REALTIME -->
+  <!-- MODALE ADMIN -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
       <div class="sticky top-0 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
         <div>
           <h3 class="text-xl font-extrabold text-darkAnthracite flex items-center gap-2">
             Pannello Gestione QuickFirma
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Realtime Live</span>
+            <span id="db-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Realtime Live</span>
           </h3>
           <p class="text-xs text-slate-500">Collegato a Supabase • Modifica logo, video, casi studio e visualizza i clienti.</p>
         </div>
@@ -303,14 +299,14 @@
             <span id="leads-count-badge" class="px-2.5 py-0.5 rounded-full bg-cyanBrand text-darkAnthracite text-xs font-extrabold">0</span>
           </div>
           <div id="admin-leads-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <p class="text-xs text-slate-400">Caricamento richieste...</p>
+            <p class="text-xs text-slate-400">Nessuna richiesta ricevuta ancora.</p>
           </div>
         </div>
 
         <!-- Sezione 2: Logo del Sito -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
           <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">2. Logo del Sito</h4>
-          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo dal dispositivo oppure incolla un URL. Si aggiorna su Supabase in tempo reale.</p>
+          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo dal dispositivo oppure incolla un URL.</p>
           <div class="space-y-3">
             <div class="flex items-center justify-center p-4 rounded-xl bg-white border border-slate-200 min-h-[72px]" id="admin-logo-preview"></div>
             <input type="url" id="admin-logo-url" placeholder="https://esempio.com/logo.png (opzionale)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
@@ -321,20 +317,27 @@
                 <button id="reset-logo-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Originale</button>
               </div>
             </div>
-            <p id="logo-save-msg" class="hidden text-xs font-bold text-emerald-600">Logo salvato su Supabase!</p>
+            <p id="logo-save-msg" class="hidden text-xs font-bold text-emerald-600"></p>
+            <p id="logo-err-msg" class="hidden text-xs font-bold text-red-500"></p>
           </div>
         </div>
 
-        <!-- Sezione 3: Video Hero -->
+        <!-- Sezione 3: Video Hero (URL + Upload diretto dal dispositivo) -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
           <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">3. Video Banner Principale</h4>
-          <p class="text-xs text-slate-500 mb-3">Incolla un link YouTube (es. https://www.youtube.com/watch?v=...) oppure un link diretto a un file .mp4.</p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="admin-video-url" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
-            <button id="save-video-btn" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Video</button>
-            <button id="remove-video-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Rimuovi</button>
+          <p class="text-xs text-slate-500 mb-3">Carica un video direttamente dal tuo dispositivo (MP4, MOV, WebM) oppure incolla un link YouTube / .mp4.</p>
+          <div class="space-y-3">
+            <input type="url" id="admin-video-url" placeholder="https://www.youtube.com/watch?v=... (opzionale)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <input type="file" id="admin-video-file" accept="video/*" class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
+              <div class="flex gap-2">
+                <button id="save-video-btn" type="button" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Video</button>
+                <button id="remove-video-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Rimuovi</button>
+              </div>
+            </div>
+            <p id="video-save-msg" class="hidden text-xs font-bold text-emerald-600"></p>
+            <p id="video-err-msg" class="hidden text-xs font-bold text-red-500"></p>
           </div>
-          <p id="video-save-msg" class="hidden text-xs font-bold text-emerald-600 mt-2">Video aggiornato su Supabase!</p>
         </div>
 
         <!-- Sezione 4: Aggiungi / Modifica Caso Studio -->
@@ -369,10 +372,11 @@
               <button type="submit" id="save-case-btn" class="px-5 py-2.5 rounded-xl bg-darkAnthracite text-white font-bold text-sm hover:bg-cyanBrand hover:text-darkAnthracite transition">Salva Caso Studio</button>
               <button type="button" id="cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Annulla modifica</button>
             </div>
+            <p id="case-err-msg" class="hidden text-xs font-bold text-red-500"></p>
           </form>
         </div>
 
-        <!-- Sezione 5: Elenco Casi Studio esistenti -->
+        <!-- Sezione 5: Elenco Casi Studio -->
         <div>
           <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Casi Studio Attuali</h4>
           <div id="admin-cases-list" class="space-y-2"></div>
@@ -381,9 +385,8 @@
     </div>
   </div>
 
-  <!-- SCRIPT SUPABASE REALTIME + LOGICA SITO -->
+  <!-- SCRIPT SUPABASE + UPLOAD VIDEO/IMMAGINI + FALLBACK LOCALE -->
   <script>
-    // Configurazione Supabase (già collegata al tuo progetto)
     const SUPABASE_URL = 'https://crnnbhscgdeaoxqjqwlp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UEcJmjO4BPUBOxqF8ogHYA_LmEZh6ZL';
     const STORAGE_BUCKET = 'quickfirma-media';
@@ -401,33 +404,62 @@
       </svg>
     `;
 
-    let siteSettings = { logo_url: '', hero_video_url: '' };
-    let casesCache = [];
+    // Carica prima da localStorage così la pagina è subito pronta
+    let siteSettings = JSON.parse(localStorage.getItem('qf_settings') || '{"logo_url":"","hero_video_url":""}');
+    let casesCache = JSON.parse(localStorage.getItem('qf_cases') || '[]');
     let leadsCache = [];
     let currentFilter = 'all';
 
-    // --- HELPER: Upload file su Supabase Storage con fallback Base64 ---
-    async function uploadImageOrBase64(file, folder) {
-      const ext = file.name.split('.').pop() || 'png';
-      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      try {
-        const { error } = await db.storage.from(STORAGE_BUCKET).upload(filePath, file, { upsert: true });
-        if (!error) {
-          const { data } = db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-          if (data && data.publicUrl) return data.publicUrl;
-        }
-      } catch (e) {
-        console.warn('Storage upload fallback to Base64:', e);
-      }
-      // Fallback: converti in Base64 se il bucket non è ancora creato
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => resolve(ev.target.result);
-        reader.readAsDataURL(file);
-      });
+    function showStatus(id, text, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+      setTimeout(() => { if (!isError) el.classList.add('hidden'); }, 4000);
     }
 
-    // --- RENDER LOGO ---
+    function hideStatus(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // Upload su Supabase Storage con timeout e fallback Base64 per immagini piccole
+    async function uploadMediaFile(file, folder) {
+      const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+      try {
+        const uploadPromise = db.storage.from(STORAGE_BUCKET).upload(filePath, file, {
+          upsert: true,
+          contentType: file.type || undefined
+        });
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Timeout upload Storage')), 15000)
+        );
+
+        const { error } = await Promise.race([uploadPromise, timeoutPromise]);
+        if (!error) {
+          const { data } = db.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+          if (data && data.publicUrl) return { url: data.publicUrl, usedFallback: false };
+        }
+      } catch (e) {
+        console.warn('Storage error, fallback:', e);
+      }
+
+      // Per le immagini usa Base64 come fallback se lo Storage non ha le policy pronte
+      if (file.type.startsWith('image/')) {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve(ev.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        return { url: dataUrl, usedFallback: true };
+      }
+
+      throw new Error('Per i video crea il bucket pubblico "quickfirma-media" su Supabase Storage con policy di upload.');
+    }
+
     function renderLogos() {
       const savedLogo = siteSettings.logo_url || '';
       const headerContainer = document.getElementById('header-logo-container');
@@ -448,7 +480,6 @@
       }
     }
 
-    // --- RENDER VIDEO HERO ---
     function getYouTubeEmbed(url) {
       const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
       const match = url.match(regExp);
@@ -471,11 +502,10 @@
       if (ytEmbed) {
         wrapper.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       } else {
-        wrapper.innerHTML = `<video src="${url}" controls class="w-full h-full object-cover"></video>`;
+        wrapper.innerHTML = `<video src="${url}" controls playsinline class="w-full h-full object-cover"></video>`;
       }
     }
 
-    // --- RENDER CASI STUDIO ---
     function getCategoryLabel(cat) {
       if (cat === 'logo') return 'Logo & Rebranding';
       if (cat === 'web') return 'Sito Web';
@@ -540,7 +570,6 @@
       `).join('');
     }
 
-    // --- RENDER LEADS (RICHIESTE CLIENTI) ---
     function renderAdminLeads() {
       const list = document.getElementById('admin-leads-list');
       const badge = document.getElementById('leads-count-badge');
@@ -570,47 +599,55 @@
       }).join('');
     }
 
-    // --- CARICAMENTO INIZIALE DA SUPABASE ---
+    // --- CARICAMENTO DA SUPABASE ---
     async function loadAllData() {
-      // 1. Settings
-      const { data: settingsData } = await db.from('site_settings').select('*').eq('id', 1).single();
-      if (settingsData) {
-        siteSettings = settingsData;
-        renderLogos();
-        renderHeroVideo();
-      } else {
-        renderLogos();
-      }
+      try {
+        const { data: settingsData, error: sErr } = await db.from('site_settings').select('*').eq('id', 1).maybeSingle();
+        if (!sErr && settingsData) {
+          siteSettings = settingsData;
+          localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
+        }
+      } catch (e) { console.warn('Errore lettura site_settings:', e); }
+      renderLogos();
+      renderHeroVideo();
 
-      // 2. Casi Studio
-      const { data: casesData } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
-      if (casesData) {
-        casesCache = casesData;
-        renderPortfolio();
-        renderAdminCases();
-      }
+      try {
+        const { data: casesData, error: cErr } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
+        if (!cErr && casesData) {
+          casesCache = casesData;
+          localStorage.setItem('qf_cases', JSON.stringify(casesCache));
+        }
+      } catch (e) { console.warn('Errore lettura case_studies:', e); }
+      renderPortfolio();
+      renderAdminCases();
 
-      // 3. Leads
-      const { data: leadsData } = await db.from('leads').select('*').order('created_at', { ascending: false });
-      if (leadsData) {
-        leadsCache = leadsData;
-        renderAdminLeads();
-      }
+      try {
+        const { data: leadsData, error: lErr } = await db.from('leads').select('*').order('created_at', { ascending: false });
+        if (!lErr && leadsData) {
+          leadsCache = leadsData;
+        }
+      } catch (e) { console.warn('Errore lettura leads:', e); }
+      renderAdminLeads();
     }
 
-    // --- SOTTOSCRIZIONI REALTIME SUPABASE ---
     function subscribeRealtime() {
       db.channel('quickfirma-realtime')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, (payload) => {
           if (payload.new) {
             siteSettings = payload.new;
+            localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
             renderLogos();
             renderHeroVideo();
           }
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'case_studies' }, async () => {
           const { data } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
-          if (data) { casesCache = data; renderPortfolio(); renderAdminCases(); }
+          if (data) {
+            casesCache = data;
+            localStorage.setItem('qf_cases', JSON.stringify(casesCache));
+            renderPortfolio();
+            renderAdminCases();
+          }
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'leads' }, async () => {
           const { data } = await db.from('leads').select('*').order('created_at', { ascending: false });
@@ -619,13 +656,7 @@
         .subscribe();
     }
 
-    // --- AZIONI ADMIN: LOGO ---
-    function flashMsg(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 2500);
-    }
-
+    // --- SALVATAGGIO LOGO ---
     document.getElementById('admin-logo-file').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -640,54 +671,114 @@
       const btn = document.getElementById('save-logo-btn');
       const fileInput = document.getElementById('admin-logo-file');
       const urlInput = document.getElementById('admin-logo-url').value.trim();
+      hideStatus('logo-save-msg');
+      hideStatus('logo-err-msg');
       btn.textContent = 'Salvataggio...';
       btn.disabled = true;
 
-      let finalUrl = urlInput;
-      if (fileInput.files && fileInput.files[0]) {
-        finalUrl = await uploadImageOrBase64(fileInput.files[0], 'logos');
-      }
-
-      if (finalUrl) {
-        const { error } = await db.from('site_settings').update({ logo_url: finalUrl, updated_at: new Date().toISOString() }).eq('id', 1);
-        if (!error) {
-          siteSettings.logo_url = finalUrl;
-          fileInput.value = '';
-          renderLogos();
-          flashMsg('logo-save-msg');
+      try {
+        let finalUrl = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          const res = await uploadMediaFile(fileInput.files[0], 'logos');
+          finalUrl = res.url;
         }
+        if (!finalUrl) throw new Error('Seleziona un file o inserisci un URL.');
+
+        siteSettings.logo_url = finalUrl;
+        localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
+        renderLogos();
+
+        const { error } = await db.from('site_settings').upsert({
+          id: 1,
+          logo_url: finalUrl,
+          hero_video_url: siteSettings.hero_video_url || '',
+          updated_at: new Date().toISOString()
+        });
+
+        if (error) {
+          showStatus('logo-err-msg', 'Salvato in locale, errore Supabase: ' + error.message, true);
+        } else {
+          fileInput.value = '';
+          showStatus('logo-save-msg', 'Logo salvato su Supabase in tempo reale!');
+        }
+      } catch (err) {
+        showStatus('logo-err-msg', err.message, true);
+      } finally {
+        btn.textContent = 'Salva Logo';
+        btn.disabled = false;
       }
-      btn.textContent = 'Salva Logo';
-      btn.disabled = false;
     });
 
     document.getElementById('reset-logo-btn').addEventListener('click', async () => {
-      await db.from('site_settings').update({ logo_url: '', updated_at: new Date().toISOString() }).eq('id', 1);
       siteSettings.logo_url = '';
+      localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
       document.getElementById('admin-logo-file').value = '';
       renderLogos();
+      await db.from('site_settings').upsert({
+        id: 1,
+        logo_url: '',
+        hero_video_url: siteSettings.hero_video_url || '',
+        updated_at: new Date().toISOString()
+      });
     });
 
-    // --- AZIONI ADMIN: VIDEO HERO ---
+    // --- SALVATAGGIO VIDEO HERO (File dal dispositivo o URL) ---
     document.getElementById('save-video-btn').addEventListener('click', async () => {
-      const val = document.getElementById('admin-video-url').value.trim();
-      const { error } = await db.from('site_settings').update({ hero_video_url: val, updated_at: new Date().toISOString() }).eq('id', 1);
-      if (!error) {
-        siteSettings.hero_video_url = val;
+      const btn = document.getElementById('save-video-btn');
+      const fileInput = document.getElementById('admin-video-file');
+      const urlInput = document.getElementById('admin-video-url').value.trim();
+      hideStatus('video-save-msg');
+      hideStatus('video-err-msg');
+      btn.textContent = 'Caricamento...';
+      btn.disabled = true;
+
+      try {
+        let finalUrl = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          const res = await uploadMediaFile(fileInput.files[0], 'videos');
+          finalUrl = res.url;
+        }
+        if (!finalUrl) throw new Error('Seleziona un video dal dispositivo o incolla un URL.');
+
+        siteSettings.hero_video_url = finalUrl;
+        localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
         renderHeroVideo();
-        flashMsg('video-save-msg');
+
+        const { error } = await db.from('site_settings').upsert({
+          id: 1,
+          logo_url: siteSettings.logo_url || '',
+          hero_video_url: finalUrl,
+          updated_at: new Date().toISOString()
+        });
+
+        if (error) {
+          showStatus('video-err-msg', 'Errore Supabase: ' + error.message, true);
+        } else {
+          fileInput.value = '';
+          showStatus('video-save-msg', 'Video salvato e visibile nel banner!');
+        }
+      } catch (err) {
+        showStatus('video-err-msg', err.message, true);
+      } finally {
+        btn.textContent = 'Salva Video';
+        btn.disabled = false;
       }
     });
 
     document.getElementById('remove-video-btn').addEventListener('click', async () => {
-      const { error } = await db.from('site_settings').update({ hero_video_url: '', updated_at: new Date().toISOString() }).eq('id', 1);
-      if (!error) {
-        siteSettings.hero_video_url = '';
-        renderHeroVideo();
-      }
+      siteSettings.hero_video_url = '';
+      localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
+      document.getElementById('admin-video-file').value = '';
+      renderHeroVideo();
+      await db.from('site_settings').upsert({
+        id: 1,
+        logo_url: siteSettings.logo_url || '',
+        hero_video_url: '',
+        updated_at: new Date().toISOString()
+      });
     });
 
-    // --- AZIONI ADMIN: CASI STUDIO ---
+    // --- CASI STUDIO ---
     window.editCase = function(id) {
       const c = casesCache.find(item => item.id === id);
       if (!c) return;
@@ -704,6 +795,7 @@
       if (!confirm('Vuoi eliminare questo caso studio?')) return;
       await db.from('case_studies').delete().eq('id', id);
       casesCache = casesCache.filter(item => item.id !== id);
+      localStorage.setItem('qf_cases', JSON.stringify(casesCache));
       renderPortfolio();
       renderAdminCases();
     };
@@ -720,6 +812,7 @@
       document.getElementById('case-id').value = '';
       document.getElementById('case-form-title').textContent = '4. Aggiungi Caso Studio';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
+      hideStatus('case-err-msg');
     }
 
     document.getElementById('cancel-edit-btn').addEventListener('click', resetCaseForm);
@@ -729,44 +822,58 @@
       const saveBtn = document.getElementById('save-case-btn');
       saveBtn.textContent = 'Salvataggio...';
       saveBtn.disabled = true;
+      hideStatus('case-err-msg');
 
-      const id = document.getElementById('case-id').value;
-      const title = document.getElementById('case-title').value.trim();
-      const category = document.getElementById('case-category').value;
-      const description = document.getElementById('case-desc').value.trim();
-      const urlInput = document.getElementById('case-image-url').value.trim();
-      const fileInput = document.getElementById('case-image-file');
+      try {
+        const id = document.getElementById('case-id').value;
+        const title = document.getElementById('case-title').value.trim();
+        const category = document.getElementById('case-category').value;
+        const description = document.getElementById('case-desc').value.trim();
+        const urlInput = document.getElementById('case-image-url').value.trim();
+        const fileInput = document.getElementById('case-image-file');
 
-      let finalImage = urlInput;
-      if (fileInput.files && fileInput.files[0]) {
-        finalImage = await uploadImageOrBase64(fileInput.files[0], 'cases');
+        let finalImage = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          const res = await uploadMediaFile(fileInput.files[0], 'cases');
+          finalImage = res.url;
+        }
+
+        if (id) {
+          const existing = casesCache.find(c => c.id === id);
+          const { error } = await db.from('case_studies').update({
+            title,
+            category,
+            description,
+            image_url: finalImage || (existing ? existing.image_url : '')
+          }).eq('id', id);
+          if (error) throw error;
+        } else {
+          const { error } = await db.from('case_studies').insert([{
+            title,
+            category,
+            description,
+            image_url: finalImage || ''
+          }]);
+          if (error) throw error;
+        }
+
+        const { data } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
+        if (data) {
+          casesCache = data;
+          localStorage.setItem('qf_cases', JSON.stringify(casesCache));
+          renderPortfolio();
+          renderAdminCases();
+        }
+        resetCaseForm();
+      } catch (err) {
+        showStatus('case-err-msg', 'Errore: ' + err.message, true);
+      } finally {
+        saveBtn.textContent = 'Salva Caso Studio';
+        saveBtn.disabled = false;
       }
-
-      if (id) {
-        const existing = casesCache.find(c => c.id === id);
-        await db.from('case_studies').update({
-          title,
-          category,
-          description,
-          image_url: finalImage || (existing ? existing.image_url : '')
-        }).eq('id', id);
-      } else {
-        await db.from('case_studies').insert([{
-          title,
-          category,
-          description,
-          image_url: finalImage || ''
-        }]);
-      }
-
-      const { data } = await db.from('case_studies').select('*').order('created_at', { ascending: false });
-      if (data) { casesCache = data; renderPortfolio(); renderAdminCases(); }
-      resetCaseForm();
-      saveBtn.textContent = 'Salva Caso Studio';
-      saveBtn.disabled = false;
     });
 
-    // --- FORM CONTATTI -> SUPABASE `leads` ---
+    // --- FORM CONTATTI ---
     document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('lead-submit-btn');
@@ -785,6 +892,7 @@
       }]);
 
       if (error) {
+        errorEl.textContent = 'Errore durante l\'invio: ' + error.message;
         errorEl.classList.remove('hidden');
       } else {
         successEl.classList.remove('hidden');
@@ -855,6 +963,8 @@
 
     // --- AVVIO ---
     renderLogos();
+    renderHeroVideo();
+    renderPortfolio();
     loadAllData();
     subscribeRealtime();
   </script>
