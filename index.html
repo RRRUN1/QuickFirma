@@ -39,18 +39,9 @@
   <!-- NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo SVG QuickFirma (5 click rapidi per aprire l'Admin) -->
+      <!-- Logo QuickFirma (5 click rapidi per aprire l'Admin) -->
       <a href="#" id="logo-admin-trigger" class="flex items-center group select-none cursor-pointer" aria-label="QuickFirma Home">
-        <svg viewBox="0 0 280 62" class="h-10 sm:h-11 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Lente Q arrotondata e sinuosa -->
-          <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
-          <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Manico/Coda curva stile Q -->
-          <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
-          <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
-          <!-- Scritta arrotondata uickFirma -->
-          <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
-        </svg>
+        <span id="header-logo-container" class="flex items-center"></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
@@ -92,9 +83,7 @@
       </div>
 
       <!-- PLAYER VIDEO HERO (Gestibile dal pannello Admin nascosto) -->
-      <div id="hero-video-wrapper" class="mt-14 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-darkAnthracite aspect-video relative hidden">
-        <!-- Il contenuto video (.mp4 o YouTube iframe) viene iniettato dinamicamente -->
-      </div>
+      <div id="hero-video-wrapper" class="mt-14 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-darkAnthracite aspect-video relative hidden"></div>
     </div>
   </section>
 
@@ -210,7 +199,6 @@
         </div>
       </div>
 
-      <!-- Griglia Casi Studio popolata dinamicamente -->
       <div class="grid md:grid-cols-3 gap-6" id="portfolio-grid"></div>
     </div>
   </section>
@@ -260,15 +248,7 @@
   <!-- FOOTER -->
   <footer class="bg-black text-slate-400 py-10 px-6 border-t border-white/10">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center">
-        <svg viewBox="0 0 280 62" class="h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
-          <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
-          <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
-          <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
-        </svg>
-      </div>
+      <div class="flex items-center" id="footer-logo-container"></div>
       <div class="text-sm">© 2026 QuickFirma. Tutti i diritti riservati.</div>
     </div>
   </footer>
@@ -298,7 +278,7 @@
       <div class="sticky top-0 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
         <div>
           <h3 class="text-xl font-extrabold text-darkAnthracite">Pannello Gestione QuickFirma</h3>
-          <p class="text-xs text-slate-500">Modifica il video in homepage e i casi studio in tempo reale.</p>
+          <p class="text-xs text-slate-500">Modifica logo, video in homepage e casi studio in tempo reale.</p>
         </div>
         <button id="close-admin-btn" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -306,9 +286,27 @@
       </div>
 
       <div class="p-6 space-y-8">
-        <!-- Sezione 1: Video Hero -->
+        <!-- Sezione 1: Logo del Sito -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
-          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">1. Video Banner Principale</h4>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">1. Logo del Sito</h4>
+          <p class="text-xs text-slate-500 mb-3">Carica un nuovo logo direttamente dal tuo dispositivo (PNG, JPG, SVG, WEBP) oppure incolla un link immagine. Si aggiorna subito in alto e nel footer.</p>
+          <div class="space-y-3">
+            <div class="flex items-center justify-center p-4 rounded-xl bg-white border border-slate-200 min-h-[72px]" id="admin-logo-preview"></div>
+            <input type="url" id="admin-logo-url" placeholder="https://esempio.com/logo.png (opzionale)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <input type="file" id="admin-logo-file" accept="image/*" class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
+              <div class="flex gap-2">
+                <button id="save-logo-btn" type="button" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Logo</button>
+                <button id="reset-logo-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Originale</button>
+              </div>
+            </div>
+            <p id="logo-save-msg" class="hidden text-xs font-bold text-emerald-600">Logo aggiornato in tempo reale!</p>
+          </div>
+        </div>
+
+        <!-- Sezione 2: Video Hero -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">2. Video Banner Principale</h4>
           <p class="text-xs text-slate-500 mb-3">Incolla un link YouTube (es. https://www.youtube.com/watch?v=...) oppure un link diretto a un file .mp4.</p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="url" id="admin-video-url" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
@@ -317,9 +315,9 @@
           </div>
         </div>
 
-        <!-- Sezione 2: Aggiungi / Modifica Caso Studio -->
+        <!-- Sezione 3: Aggiungi / Modifica Caso Studio -->
         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
-          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3" id="case-form-title">2. Aggiungi Caso Studio</h4>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3" id="case-form-title">3. Aggiungi Caso Studio</h4>
           <form id="admin-case-form" class="space-y-3">
             <input type="hidden" id="case-id" />
             <div class="grid sm:grid-cols-2 gap-3">
@@ -352,7 +350,7 @@
           </form>
         </div>
 
-        <!-- Sezione 3: Elenco Casi Studio esistenti -->
+        <!-- Sezione 4: Elenco Casi Studio esistenti -->
         <div>
           <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Casi Studio Attuali</h4>
           <div id="admin-cases-list" class="space-y-2"></div>
@@ -361,11 +359,22 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGICA SITO + DATABASE + TRIGGER SEGRETO LOGO -->
+  <!-- SCRIPT LOGICA SITO + DATABASE + GESTIONE LOGO + TRIGGER SEGRETO -->
   <script>
+    const STORAGE_KEY_LOGO = 'quickfirma_custom_logo';
     const STORAGE_KEY_VIDEO = 'quickfirma_hero_video';
     const STORAGE_KEY_CASES = 'quickfirma_cases_v1';
     const ADMIN_PASSWORD = '0000';
+
+    const DEFAULT_LOGO_SVG = (heightClass) => `
+      <svg viewBox="0 0 280 62" class="${heightClass} w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
+        <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
+        <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
+      </svg>
+    `;
 
     const DEFAULT_CASES = [
       {
@@ -392,6 +401,70 @@
     ];
 
     let currentFilter = 'all';
+
+    // --- GESTIONE LOGO IN TEMPO REALE ---
+    function renderLogos() {
+      const savedLogo = localStorage.getItem(STORAGE_KEY_LOGO) || '';
+      const headerContainer = document.getElementById('header-logo-container');
+      const footerContainer = document.getElementById('footer-logo-container');
+      const previewContainer = document.getElementById('admin-logo-preview');
+      const urlInput = document.getElementById('admin-logo-url');
+
+      if (savedLogo) {
+        headerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-10 sm:h-11 w-auto max-w-[210px] object-contain" />`;
+        footerContainer.innerHTML = `<img src="${savedLogo}" alt="QuickFirma Logo" class="h-8 w-auto max-w-[180px] object-contain" />`;
+        previewContainer.innerHTML = `<img src="${savedLogo}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
+        urlInput.value = savedLogo.startsWith('data:') ? '' : savedLogo;
+      } else {
+        headerContainer.innerHTML = DEFAULT_LOGO_SVG('h-10 sm:h-11');
+        footerContainer.innerHTML = DEFAULT_LOGO_SVG('h-8');
+        previewContainer.innerHTML = DEFAULT_LOGO_SVG('h-11');
+        urlInput.value = '';
+      }
+    }
+
+    function showLogoSavedMsg() {
+      const msg = document.getElementById('logo-save-msg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 2500);
+    }
+
+    // Anteprima immediata quando si seleziona un file dal dispositivo
+    document.getElementById('admin-logo-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('admin-logo-preview').innerHTML = `<img src="${ev.target.result}" alt="Anteprima Logo" class="h-12 w-auto max-w-full object-contain" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('save-logo-btn').addEventListener('click', () => {
+      const fileInput = document.getElementById('admin-logo-file');
+      const urlInput = document.getElementById('admin-logo-url').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          localStorage.setItem(STORAGE_KEY_LOGO, ev.target.result);
+          fileInput.value = '';
+          renderLogos();
+          showLogoSavedMsg();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) {
+        localStorage.setItem(STORAGE_KEY_LOGO, urlInput);
+        renderLogos();
+        showLogoSavedMsg();
+      }
+    });
+
+    document.getElementById('reset-logo-btn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_LOGO);
+      document.getElementById('admin-logo-file').value = '';
+      renderLogos();
+    });
 
     // --- TRIGGER SEGRETO: 5 click sul logo ---
     let logoClicks = 0;
@@ -433,6 +506,7 @@
       e.preventDefault();
       if (passInput.value === ADMIN_PASSWORD) {
         passModal.classList.add('hidden');
+        renderLogos();
         renderAdminCases();
         adminModal.classList.remove('hidden');
       } else {
@@ -559,7 +633,7 @@
       document.getElementById('case-category').value = c.category;
       document.getElementById('case-desc').value = c.desc;
       document.getElementById('case-image-url').value = c.image.startsWith('data:') ? '' : c.image;
-      document.getElementById('case-form-title').textContent = '2. Modifica Caso Studio';
+      document.getElementById('case-form-title').textContent = '3. Modifica Caso Studio';
       document.getElementById('cancel-edit-btn').classList.remove('hidden');
     };
 
@@ -572,7 +646,7 @@
     function resetCaseForm() {
       document.getElementById('admin-case-form').reset();
       document.getElementById('case-id').value = '';
-      document.getElementById('case-form-title').textContent = '2. Aggiungi Caso Studio';
+      document.getElementById('case-form-title').textContent = '3. Aggiungi Caso Studio';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
 
@@ -645,6 +719,7 @@
     });
 
     // Inizializzazione
+    renderLogos();
     renderHeroVideo();
     renderPortfolio();
   </script>
