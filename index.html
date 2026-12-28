@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickFirma® | Loghi, Rebranding, Siti Web, QR Code & Marketing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cyanBrand: '#00D2FF',
+            cyanDark: '#00B4DB',
+            darkAnthracite: '#0B0F19',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-white text-darkAnthracite antialiased selection:bg-cyanBrand selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo SVG QuickFirma -->
+      <a href="#" class="flex items-center group" aria-label="QuickFirma Home">
+        <svg viewBox="0 0 265 56" class="h-10 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lente Q -->
+          <circle cx="26" cy="28" r="18" stroke="#00D2FF" stroke-width="5.5"/>
+          <path d="M17 19C19.5 16.5 23 15.5 26 16" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M36.5 38.5L46 48" stroke="#00D2FF" stroke-width="6" stroke-linecap="round"/>
+          <!-- Testo uickFirma -->
+          <text x="52" y="39" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.03em">uickFirma</text>
+          <!-- Simbolo © in alto a destra -->
+          <circle cx="248" cy="15" r="7" stroke="#00D2FF" stroke-width="1.8"/>
+          <text x="248" y="18.5" text-anchor="middle" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">C</text>
+        </svg>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#servizi" class="hover:text-cyanBrand transition">Servizi</a>
+        <a href="#metodo" class="hover:text-cyanBrand transition">Metodo</a>
+        <a href="#portfolio" class="hover:text-cyanBrand transition">Portfolio</a>
+        <a href="#contatti" class="px-5 py-2.5 rounded-full bg-darkAnthracite text-white hover:bg-cyanBrand hover:text-darkAnthracite transition shadow-sm">
+          Richiedi bozza gratuita
+        </a>
+      </nav>
+
+      <!-- Mobile CTA -->
+      <a href="#contatti" class="md:hidden px-4 py-2 rounded-full bg-darkAnthracite text-white text-xs font-bold">
+        Inizia ora
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyanBrand/10 text-cyanDark text-xs font-bold tracking-wide uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-cyanBrand animate-pulse"></span>
+        Agenzia Digitale & Branding
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-darkAnthracite mb-6">
+        Trasformiamo la tua attività in un <span class="text-cyanBrand">brand riconoscibile.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Progettiamo loghi iconici, siti web ad alta conversione, menu QR Code e campagne marketing per ristoranti, locali e aziende che vogliono crescere velocemente.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contatti" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cyanBrand text-darkAnthracite font-bold text-base hover:bg-cyanDark hover:text-white transition shadow-lg shadow-cyanBrand/25">
+          Prenota la tua bozza gratuita
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-100 text-darkAnthracite font-bold text-base hover:bg-slate-200 transition">
+          Esplora i lavori
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMERI CHIAVE -->
+  <section class="border-y border-slate-100 bg-slate-50/50 py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">48h</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Prima bozza consegnata</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-cyanBrand">100%</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Design su misura</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">+3x</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Più richieste dal web</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-extrabold text-darkAnthracite">24/7</div>
+        <div class="text-sm text-slate-500 font-medium mt-1">Supporto dedicato</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIZI -->
+  <section id="servizi" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-16">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Tutto quello che serve al tuo business.</h2>
+        <p class="text-slate-500 text-lg">Soluzioni rapide, moderne e pronte a farti fatturare di più fin dal primo giorno.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Loghi & Rebranding</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Creiamo identità visive memorabili, pulite e registrabili. Ideali per lanciare una nuova attività o rinnovare un brand esistente.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Siti Web Veloci</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Siti web moderni, responsive e ottimizzati per convertire visitatori in clienti paganti, pensati per aziende e ristoranti.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">QR Code & Menu Digitali</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">QR Code personalizzati e menu digitali eleganti per velocizzare il servizio ai tavoli, raccogliere recensioni e aggiornare i prezzi in un click.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group md:col-span-2 lg:col-span-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-darkAnthracite text-white">
+          <div class="max-w-2xl">
+            <span class="text-cyanBrand text-xs font-bold uppercase tracking-wider">Crescita & Visibilità</span>
+            <h3 class="text-2xl font-bold mt-2 mb-2">Marketing Locale & Acquisizione Clienti</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Ottimizzazione Google Maps, campagne social mirate e grafiche promozionali per portare nuovi clienti fisici e online direttamente alla tua attività.</p>
+          </div>
+          <a href="#contatti" class="shrink-0 px-6 py-3 rounded-full bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-white transition">
+            Parla con noi
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO IN 3 STEP -->
+  <section id="metodo" class="py-24 px-6 bg-slate-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Come lavoriamo.</h2>
+        <p class="text-slate-500 text-lg">Zero burocrazia, massima velocità e qualità da agenzia top tier.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">01</div>
+          <h3 class="text-xl font-bold mb-2">Brief & Analisi</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Ci racconti la tua attività in 5 minuti. Analizziamo i competitor e definiamo lo stile perfetto per il tuo target.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">02</div>
+          <h3 class="text-xl font-bold mb-2">Bozza & Design</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">In sole 48 ore ricevi la proposta visiva del tuo nuovo logo, sito web o menu QR Code. Affiniamo ogni dettaglio insieme.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="text-4xl font-extrabold text-cyanBrand mb-4">03</div>
+          <h3 class="text-xl font-bold mb-2">Lancio & Risultati</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Andiamo online con tutti i file pronti per stampa e web, pronti a convertire nuovi clienti dal primo giorno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO FILTRABILE -->
+  <section id="portfolio" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">Casi Studio</h2>
+          <p class="text-slate-500 text-lg">Alcuni esempi di ciò che possiamo costruire per il tuo brand.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="portfolio-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-bold bg-darkAnthracite text-white transition">Tutti</button>
+          <button data-filter="logo" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Loghi</button>
+          <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Siti Web</button>
+          <button data-filter="qr" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">QR & Menu</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" id="portfolio-grid">
+        <div class="portfolio-item logo group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
+          <div class="h-56 bg-gradient-to-br from-darkAnthracite to-slate-800 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
+            Osteria <span class="text-cyanBrand ml-1">Brera</span>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-bold text-cyanDark uppercase">Logo & Rebranding</span>
+            <h3 class="text-lg font-bold mt-1">Osteria Brera Milano</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-item web group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
+          <div class="h-56 bg-gradient-to-br from-cyanBrand to-blue-600 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
+            Studio <span class="opacity-80 ml-1">Nova</span>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-bold text-cyanDark uppercase">Sito Web</span>
+            <h3 class="text-lg font-bold mt-1">Studio Nova Consulting</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-item qr group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
+          <div class="h-56 bg-gradient-to-br from-slate-900 to-cyan-900 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
+            Kuro <span class="text-cyanBrand ml-1">Sushi</span>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-bold text-cyanDark uppercase">QR Code & Menu</span>
+            <h3 class="text-lg font-bold mt-1">Kuro Sushi Lounge</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti" class="py-24 px-6 bg-darkAnthracite text-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pronto a far decollare il tuo brand?</h2>
+        <p class="text-slate-400 text-lg">Scrivici ora e ricevi una bozza gratuita senza impegno entro 48 ore.</p>
+      </div>
+
+      <form id="contact-form" class="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-slate-300">Nome e Cognome</label>
+            <input type="text" required placeholder="Es. Marco Rossi" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-slate-300">Email o WhatsApp</label>
+            <input type="text" required placeholder="Es. +39 333 1234567" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-slate-300">Di cosa hai bisogno?</label>
+          <select class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-white/10 text-white focus:outline-none focus:border-cyanBrand transition">
+            <option>Logo & Rebranding</option>
+            <option>Sito Web Aziendale / Ristorante</option>
+            <option>QR Code & Menu Digitale</option>
+            <option>Pacchetto Completo + Marketing</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-slate-300">Parlaci brevemente della tua attività</label>
+          <textarea rows="4" placeholder="Nome del locale/azienda, città, obiettivi..." class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-cyanBrand transition"></textarea>
+        </div>
+        <button type="submit" class="w-full py-4 rounded-xl bg-cyanBrand text-darkAnthracite font-extrabold text-base hover:bg-white transition cursor-pointer">
+          Richiedi la tua bozza gratuita
+        </button>
+        <p id="form-success" class="hidden text-center text-cyanBrand font-semibold text-sm pt-2">
+          Richiesta inviata! Ti contatteremo entro poche ore.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black text-slate-400 py-10 px-6 border-t border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center">
+        <svg viewBox="0 0 265 56" class="h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="28" r="18" stroke="#00D2FF" stroke-width="5.5"/>
+          <path d="M17 19C19.5 16.5 23 15.5 26 16" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M36.5 38.5L46 48" stroke="#00D2FF" stroke-width="6" stroke-linecap="round"/>
+          <text x="52" y="39" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.03em">uickFirma</text>
+          <circle cx="248" cy="15" r="7" stroke="#00D2FF" stroke-width="1.8"/>
+          <text x="248" y="18.5" text-anchor="middle" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">C</text>
+        </svg>
+      </div>
+      <div class="text-sm">© 2026 QuickFirma. Tutti i diritti riservati.</div>
+    </div>
+  </footer>
+
+  <!-- JS INTERATTIVITÀ -->
+  <script>
+    // Filtro Portfolio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.portfolio-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-darkAnthracite', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        btn.classList.add('bg-darkAnthracite', 'text-white');
+        btn.classList.remove('bg-slate-100', 'text-slate-600');
+
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          if (filter === 'all' || item.classList.contains(filter)) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Invio Form
+    const form = document.getElementById('contact-form');
+    const successMsg = document.getElementById('form-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successMsg.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
