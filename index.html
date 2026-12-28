@@ -109,10 +109,6 @@
     </div>
 
     <div id="hero-content" class="relative z-10 max-w-5xl mx-auto text-center">
-      <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary-soft text-theme-secondary text-xs font-bold tracking-wide uppercase mb-6">
-        <span class="w-2 h-2 rounded-full bg-theme-primary animate-pulse"></span>
-        Agenzia Digitale & Branding
-      </div>
       <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-theme-dark mb-6">
         Trasformiamo la tua attività in un <span class="text-theme-primary">brand riconoscibile.</span>
       </h1>
@@ -577,7 +573,6 @@
       localStorage.setItem('qf_settings', JSON.stringify(siteSettings));
 
       let { error } = await db.from('site_settings').upsert(payload);
-      // Fallback se la tabella Supabase non ha ancora la colonna favicon_url
       if (error && /favicon_url/i.test(error.message || '')) {
         const legacyPayload = { ...payload };
         delete legacyPayload.favicon_url;
@@ -865,7 +860,6 @@
       const media = document.getElementById('hero-video-media');
       const titleEl = document.getElementById('hero-title');
       const subtitleEl = document.getElementById('hero-subtitle');
-      const badgeEl = document.getElementById('hero-badge');
       const secondaryBtn = document.getElementById('hero-secondary-btn');
 
       document.getElementById('admin-video-url').value = url;
@@ -877,8 +871,6 @@
         titleEl.classList.add('text-theme-dark');
         subtitleEl.classList.remove('text-slate-200');
         subtitleEl.classList.add('text-slate-500');
-        badgeEl.classList.remove('bg-white/15', 'text-white', 'backdrop-blur-md');
-        badgeEl.classList.add('bg-theme-primary-soft', 'text-theme-secondary');
         secondaryBtn.classList.remove('bg-white/15', 'text-white', 'border', 'border-white/30', 'hover:bg-white/25', 'backdrop-blur-md');
         secondaryBtn.classList.add('bg-slate-100', 'text-theme-dark', 'hover:bg-slate-200');
         return;
@@ -889,8 +881,6 @@
       titleEl.classList.add('text-white');
       subtitleEl.classList.remove('text-slate-500');
       subtitleEl.classList.add('text-slate-200');
-      badgeEl.classList.remove('bg-theme-primary-soft', 'text-theme-secondary');
-      badgeEl.classList.add('bg-white/15', 'text-white', 'backdrop-blur-md');
       secondaryBtn.classList.remove('bg-slate-100', 'text-theme-dark', 'hover:bg-slate-200');
       secondaryBtn.classList.add('bg-white/15', 'text-white', 'border', 'border-white/30', 'hover:bg-white/25', 'backdrop-blur-md');
 
