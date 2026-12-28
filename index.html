@@ -7,13 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            logo: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             cyanBrand: '#00D2FF',
@@ -27,7 +28,7 @@
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -38,25 +39,24 @@
   <!-- NAVBAR -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo SVG QuickFirma -->
-      <a href="#" class="flex items-center group" aria-label="QuickFirma Home">
-        <svg viewBox="0 0 265 56" class="h-10 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Lente Q -->
-          <circle cx="26" cy="28" r="18" stroke="#00D2FF" stroke-width="5.5"/>
-          <path d="M17 19C19.5 16.5 23 15.5 26 16" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M36.5 38.5L46 48" stroke="#00D2FF" stroke-width="6" stroke-linecap="round"/>
-          <!-- Testo uickFirma -->
-          <text x="52" y="39" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.03em">uickFirma</text>
-          <!-- Simbolo © in alto a destra -->
-          <circle cx="248" cy="15" r="7" stroke="#00D2FF" stroke-width="1.8"/>
-          <text x="248" y="18.5" text-anchor="middle" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">C</text>
+      <!-- Logo SVG QuickFirma (5 click rapidi per aprire l'Admin) -->
+      <a href="#" id="logo-admin-trigger" class="flex items-center group select-none cursor-pointer" aria-label="QuickFirma Home">
+        <svg viewBox="0 0 280 62" class="h-10 sm:h-11 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lente Q arrotondata e sinuosa -->
+          <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
+          <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Manico/Coda curva stile Q -->
+          <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
+          <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Scritta arrotondata uickFirma -->
+          <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
         </svg>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
         <a href="#servizi" class="hover:text-cyanBrand transition">Servizi</a>
         <a href="#metodo" class="hover:text-cyanBrand transition">Metodo</a>
-        <a href="#portfolio" class="hover:text-cyanBrand transition">Portfolio</a>
+        <a href="#portfolio" class="hover:text-cyanBrand transition">Casi Studio</a>
         <a href="#contatti" class="px-5 py-2.5 rounded-full bg-darkAnthracite text-white hover:bg-cyanBrand hover:text-darkAnthracite transition shadow-sm">
           Richiedi bozza gratuita
         </a>
@@ -70,7 +70,7 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+  <section class="pt-36 pb-16 md:pt-44 md:pb-24 px-6">
     <div class="max-w-5xl mx-auto text-center">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyanBrand/10 text-cyanDark text-xs font-bold tracking-wide uppercase mb-6">
         <span class="w-2 h-2 rounded-full bg-cyanBrand animate-pulse"></span>
@@ -89,6 +89,11 @@
         <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-100 text-darkAnthracite font-bold text-base hover:bg-slate-200 transition">
           Esplora i lavori
         </a>
+      </div>
+
+      <!-- PLAYER VIDEO HERO (Gestibile dal pannello Admin nascosto) -->
+      <div id="hero-video-wrapper" class="mt-14 max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-darkAnthracite aspect-video relative hidden">
+        <!-- Il contenuto video (.mp4 o YouTube iframe) viene iniettato dinamicamente -->
       </div>
     </div>
   </section>
@@ -124,7 +129,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Card 1 -->
         <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
           <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
@@ -133,7 +137,6 @@
           <p class="text-slate-500 text-sm leading-relaxed">Creiamo identità visive memorabili, pulite e registrabili. Ideali per lanciare una nuova attività o rinnovare un brand esistente.</p>
         </div>
 
-        <!-- Card 2 -->
         <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
           <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -142,7 +145,6 @@
           <p class="text-slate-500 text-sm leading-relaxed">Siti web moderni, responsive e ottimizzati per convertire visitatori in clienti paganti, pensati per aziende e ristoranti.</p>
         </div>
 
-        <!-- Card 3 -->
         <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group">
           <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mb-6 group-hover:bg-cyanBrand group-hover:text-white transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
@@ -151,7 +153,6 @@
           <p class="text-slate-500 text-sm leading-relaxed">QR Code personalizzati e menu digitali eleganti per velocizzare il servizio ai tavoli, raccogliere recensioni e aggiornare i prezzi in un click.</p>
         </div>
 
-        <!-- Card 4 -->
         <div class="p-8 rounded-3xl border border-slate-200 hover:border-cyanBrand hover:shadow-xl hover:shadow-cyanBrand/10 transition group md:col-span-2 lg:col-span-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-darkAnthracite text-white">
           <div class="max-w-2xl">
             <span class="text-cyanBrand text-xs font-bold uppercase tracking-wider">Crescita & Visibilità</span>
@@ -193,7 +194,7 @@
     </div>
   </section>
 
-  <!-- PORTFOLIO FILTRABILE -->
+  <!-- PORTFOLIO / CASI STUDIO DINAMICO -->
   <section id="portfolio" class="py-24 px-6">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -202,44 +203,15 @@
           <p class="text-slate-500 text-lg">Alcuni esempi di ciò che possiamo costruire per il tuo brand.</p>
         </div>
         <div class="flex flex-wrap gap-2" id="portfolio-filters">
-          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-bold bg-darkAnthracite text-white transition">Tutti</button>
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-darkAnthracite text-white transition">Tutti</button>
           <button data-filter="logo" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Loghi</button>
           <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Siti Web</button>
           <button data-filter="qr" class="filter-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">QR & Menu</button>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6" id="portfolio-grid">
-        <div class="portfolio-item logo group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
-          <div class="h-56 bg-gradient-to-br from-darkAnthracite to-slate-800 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
-            Osteria <span class="text-cyanBrand ml-1">Brera</span>
-          </div>
-          <div class="p-6">
-            <span class="text-xs font-bold text-cyanDark uppercase">Logo & Rebranding</span>
-            <h3 class="text-lg font-bold mt-1">Osteria Brera Milano</h3>
-          </div>
-        </div>
-
-        <div class="portfolio-item web group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
-          <div class="h-56 bg-gradient-to-br from-cyanBrand to-blue-600 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
-            Studio <span class="opacity-80 ml-1">Nova</span>
-          </div>
-          <div class="p-6">
-            <span class="text-xs font-bold text-cyanDark uppercase">Sito Web</span>
-            <h3 class="text-lg font-bold mt-1">Studio Nova Consulting</h3>
-          </div>
-        </div>
-
-        <div class="portfolio-item qr group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50">
-          <div class="h-56 bg-gradient-to-br from-slate-900 to-cyan-900 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight group-hover:scale-105 transition duration-500">
-            Kuro <span class="text-cyanBrand ml-1">Sushi</span>
-          </div>
-          <div class="p-6">
-            <span class="text-xs font-bold text-cyanDark uppercase">QR Code & Menu</span>
-            <h3 class="text-lg font-bold mt-1">Kuro Sushi Lounge</h3>
-          </div>
-        </div>
-      </div>
+      <!-- Griglia Casi Studio popolata dinamicamente -->
+      <div class="grid md:grid-cols-3 gap-6" id="portfolio-grid"></div>
     </div>
   </section>
 
@@ -289,25 +261,369 @@
   <footer class="bg-black text-slate-400 py-10 px-6 border-t border-white/10">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center">
-        <svg viewBox="0 0 265 56" class="h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="26" cy="28" r="18" stroke="#00D2FF" stroke-width="5.5"/>
-          <path d="M17 19C19.5 16.5 23 15.5 26 16" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M36.5 38.5L46 48" stroke="#00D2FF" stroke-width="6" stroke-linecap="round"/>
-          <text x="52" y="39" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.03em">uickFirma</text>
-          <circle cx="248" cy="15" r="7" stroke="#00D2FF" stroke-width="1.8"/>
-          <text x="248" y="18.5" text-anchor="middle" fill="#00D2FF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5">C</text>
+        <svg viewBox="0 0 280 62" class="h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="29" cy="30" r="19" stroke="#00D2FF" stroke-width="6.5"/>
+          <path d="M19 21C22 17.5 26 16.5 30 17" stroke="#00D2FF" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M35 37C41 37 45 45 50 51C52 53.5 55 53 57 50.5C58 49.2 58.2 48.2 56.5 47C52 44 47 36 41 32" fill="#00D2FF"/>
+          <path d="M33 36C38 35 43 41 48 48" stroke="#00D2FF" stroke-width="5.5" stroke-linecap="round"/>
+          <text x="61" y="42" fill="#00D2FF" font-family="'Fredoka', 'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="38" letter-spacing="-0.02em">uickFirma</text>
         </svg>
       </div>
       <div class="text-sm">© 2026 QuickFirma. Tutti i diritti riservati.</div>
     </div>
   </footer>
 
-  <!-- JS INTERATTIVITÀ -->
-  <script>
-    // Filtro Portfolio
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const items = document.querySelectorAll('.portfolio-item');
+  <!-- MODALE PASSWORD ADMIN -->
+  <div id="admin-pass-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-slate-100 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-cyanBrand/10 text-cyanBrand flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-darkAnthracite mb-1">Accesso Riservato</h3>
+      <p class="text-xs text-slate-500 mb-5">Inserisci la password per gestire il sito.</p>
+      <form id="admin-pass-form" class="space-y-3">
+        <input type="password" id="admin-pass-input" placeholder="Password" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-center text-lg tracking-widest focus:outline-none focus:border-cyanBrand" />
+        <p id="admin-pass-error" class="hidden text-xs font-bold text-red-500">Password errata. Riprova.</p>
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="cancel-pass-btn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-darkAnthracite text-white font-bold text-sm hover:bg-cyanBrand hover:text-darkAnthracite transition">Entra</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <!-- MODALE ADMIN -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+      <div class="sticky top-0 bg-white px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-xl font-extrabold text-darkAnthracite">Pannello Gestione QuickFirma</h3>
+          <p class="text-xs text-slate-500">Modifica il video in homepage e i casi studio in tempo reale.</p>
+        </div>
+        <button id="close-admin-btn" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-8">
+        <!-- Sezione 1: Video Hero -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3">1. Video Banner Principale</h4>
+          <p class="text-xs text-slate-500 mb-3">Incolla un link YouTube (es. https://www.youtube.com/watch?v=...) oppure un link diretto a un file .mp4.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="admin-video-url" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-cyanBrand bg-white" />
+            <button id="save-video-btn" class="px-5 py-2.5 rounded-xl bg-cyanBrand text-darkAnthracite font-bold text-sm hover:bg-cyanDark hover:text-white transition">Salva Video</button>
+            <button id="remove-video-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-red-100 hover:text-red-600 transition">Rimuovi</button>
+          </div>
+        </div>
+
+        <!-- Sezione 2: Aggiungi / Modifica Caso Studio -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-cyanDark mb-3" id="case-form-title">2. Aggiungi Caso Studio</h4>
+          <form id="admin-case-form" class="space-y-3">
+            <input type="hidden" id="case-id" />
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nome / Titolo</label>
+                <input type="text" id="case-title" required placeholder="Es. Osteria Brera Milano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Categoria</label>
+                <select id="case-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand">
+                  <option value="logo">Logo & Rebranding</option>
+                  <option value="web">Sito Web</option>
+                  <option value="qr">QR Code & Menu</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Descrizione breve</label>
+              <textarea id="case-desc" rows="2" required placeholder="Es. Nuova identità visiva e menu digitale QR." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Immagine (URL oppure carica dal dispositivo)</label>
+              <input type="url" id="case-image-url" placeholder="https://esempio.com/immagine.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-cyanBrand mb-2" />
+              <input type="file" id="case-image-file" accept="image/*" class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanBrand/10 file:text-cyanDark hover:file:bg-cyanBrand/20" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-darkAnthracite text-white font-bold text-sm hover:bg-cyanBrand hover:text-darkAnthracite transition">Salva Caso Studio</button>
+              <button type="button" id="cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Annulla modifica</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sezione 3: Elenco Casi Studio esistenti -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Casi Studio Attuali</h4>
+          <div id="admin-cases-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGICA SITO + DATABASE + TRIGGER SEGRETO LOGO -->
+  <script>
+    const STORAGE_KEY_VIDEO = 'quickfirma_hero_video';
+    const STORAGE_KEY_CASES = 'quickfirma_cases_v1';
+    const ADMIN_PASSWORD = '0000';
+
+    const DEFAULT_CASES = [
+      {
+        id: '1',
+        title: 'Osteria Brera Milano',
+        category: 'logo',
+        desc: 'Logo e identità visiva completa per ristorante nel cuore di Brera.',
+        image: ''
+      },
+      {
+        id: '2',
+        title: 'Studio Nova Consulting',
+        category: 'web',
+        desc: 'Sito web ad alta conversione con prenotazione consulenze online.',
+        image: ''
+      },
+      {
+        id: '3',
+        title: 'Kuro Sushi Lounge',
+        category: 'qr',
+        desc: 'Menu digitale QR Code multilingua ottimizzato per smartphone.',
+        image: ''
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // --- TRIGGER SEGRETO: 5 click sul logo ---
+    let logoClicks = 0;
+    let logoClickTimer = null;
+    const logoTrigger = document.getElementById('logo-admin-trigger');
+    const passModal = document.getElementById('admin-pass-modal');
+    const passForm = document.getElementById('admin-pass-form');
+    const passInput = document.getElementById('admin-pass-input');
+    const passError = document.getElementById('admin-pass-error');
+    const adminModal = document.getElementById('admin-modal');
+
+    logoTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        passInput.value = '';
+        passError.classList.add('hidden');
+        passModal.classList.remove('hidden');
+        setTimeout(() => passInput.focus(), 50);
+      } else {
+        logoClickTimer = setTimeout(() => {
+          logoClicks = 0;
+        }, 2500);
+      }
+    });
+
+    document.getElementById('cancel-pass-btn').addEventListener('click', () => {
+      passModal.classList.add('hidden');
+    });
+
+    passModal.addEventListener('click', (e) => {
+      if (e.target === passModal) passModal.classList.add('hidden');
+    });
+
+    passForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (passInput.value === ADMIN_PASSWORD) {
+        passModal.classList.add('hidden');
+        renderAdminCases();
+        adminModal.classList.remove('hidden');
+      } else {
+        passError.classList.remove('hidden');
+        passInput.value = '';
+        passInput.focus();
+      }
+    });
+
+    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) adminModal.classList.add('hidden');
+    });
+
+    // --- GESTIONE DATI ---
+    function getCases() {
+      const saved = localStorage.getItem(STORAGE_KEY_CASES);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) { return DEFAULT_CASES; }
+      }
+      localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(DEFAULT_CASES));
+      return DEFAULT_CASES;
+    }
+
+    function saveCases(cases) {
+      localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(cases));
+      renderPortfolio();
+      renderAdminCases();
+    }
+
+    function getYouTubeEmbed(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+    }
+
+    function renderHeroVideo() {
+      const url = localStorage.getItem(STORAGE_KEY_VIDEO) || '';
+      const wrapper = document.getElementById('hero-video-wrapper');
+      document.getElementById('admin-video-url').value = url;
+
+      if (!url.trim()) {
+        wrapper.classList.add('hidden');
+        wrapper.innerHTML = '';
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      const ytEmbed = getYouTubeEmbed(url);
+      if (ytEmbed) {
+        wrapper.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        wrapper.innerHTML = `<video src="${url}" controls class="w-full h-full object-cover"></video>`;
+      }
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'logo') return 'Logo & Rebranding';
+      if (cat === 'web') return 'Sito Web';
+      if (cat === 'qr') return 'QR Code & Menu';
+      return cat;
+    }
+
+    function getGradient(cat) {
+      if (cat === 'logo') return 'from-darkAnthracite to-slate-800';
+      if (cat === 'web') return 'from-cyanBrand to-blue-600';
+      return 'from-slate-900 to-cyan-900';
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const cases = getCases();
+      const filtered = currentFilter === 'all' ? cases : cases.filter(c => c.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-400">Nessun caso studio presente in questa categoria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="group rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl hover:border-cyanBrand transition">
+          <div class="h-56 w-full overflow-hidden bg-gradient-to-br ${getGradient(c.category)} flex items-center justify-center relative">
+            ${c.image
+              ? `<img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+              : `<span class="text-white text-2xl font-extrabold tracking-tight px-6 text-center group-hover:scale-105 transition duration-500">${c.title}</span>`
+            }
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-bold text-cyanDark uppercase">${getCategoryLabel(c.category)}</span>
+            <h3 class="text-lg font-bold mt-1 text-darkAnthracite">${c.title}</h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">${c.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminCases() {
+      const list = document.getElementById('admin-cases-list');
+      const cases = getCases();
+      list.innerHTML = cases.map(c => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-slate-400">
+              ${c.image ? `<img src="${c.image}" class="w-full h-full object-cover"/>` : c.category.toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-darkAnthracite truncate">${c.title}</div>
+              <div class="text-xs text-slate-500 truncate">${getCategoryLabel(c.category)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editCase('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cyanBrand/20 text-xs font-bold text-darkAnthracite">Modifica</button>
+            <button onclick="deleteCase('${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600">Elimina</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.editCase = function(id) {
+      const c = getCases().find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('case-id').value = c.id;
+      document.getElementById('case-title').value = c.title;
+      document.getElementById('case-category').value = c.category;
+      document.getElementById('case-desc').value = c.desc;
+      document.getElementById('case-image-url').value = c.image.startsWith('data:') ? '' : c.image;
+      document.getElementById('case-form-title').textContent = '2. Modifica Caso Studio';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    };
+
+    window.deleteCase = function(id) {
+      if (!confirm('Vuoi eliminare questo caso studio?')) return;
+      const updated = getCases().filter(item => item.id !== id);
+      saveCases(updated);
+    };
+
+    function resetCaseForm() {
+      document.getElementById('admin-case-form').reset();
+      document.getElementById('case-id').value = '';
+      document.getElementById('case-form-title').textContent = '2. Aggiungi Caso Studio';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetCaseForm);
+
+    document.getElementById('admin-case-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('case-id').value;
+      const title = document.getElementById('case-title').value.trim();
+      const category = document.getElementById('case-category').value;
+      const desc = document.getElementById('case-desc').value.trim();
+      const urlInput = document.getElementById('case-image-url').value.trim();
+      const fileInput = document.getElementById('case-image-file');
+
+      const finishSave = (finalImage) => {
+        const cases = getCases();
+        if (id) {
+          const idx = cases.findIndex(c => c.id === id);
+          if (idx > -1) {
+            cases[idx] = { ...cases[idx], title, category, desc, image: finalImage || cases[idx].image };
+          }
+        } else {
+          cases.unshift({ id: Date.now().toString(), title, category, desc, image: finalImage || '' });
+        }
+        saveCases(cases);
+        resetCaseForm();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => finishSave(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finishSave(urlInput);
+      }
+    });
+
+    // Gestione Video Hero
+    document.getElementById('save-video-btn').addEventListener('click', () => {
+      const val = document.getElementById('admin-video-url').value.trim();
+      localStorage.setItem(STORAGE_KEY_VIDEO, val);
+      renderHeroVideo();
+    });
+
+    document.getElementById('remove-video-btn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_VIDEO);
+      renderHeroVideo();
+    });
+
+    // Filtri Portfolio
+    const filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => {
@@ -316,26 +632,21 @@
         });
         btn.classList.add('bg-darkAnthracite', 'text-white');
         btn.classList.remove('bg-slate-100', 'text-slate-600');
-
-        const filter = btn.dataset.filter;
-        items.forEach(item => {
-          if (filter === 'all' || item.classList.contains(filter)) {
-            item.style.display = 'block';
-          } else {
-            item.style.display = 'none';
-          }
-        });
+        currentFilter = btn.dataset.filter;
+        renderPortfolio();
       });
     });
 
-    // Invio Form
-    const form = document.getElementById('contact-form');
-    const successMsg = document.getElementById('form-success');
-    form.addEventListener('submit', (e) => {
+    // Form Contatti
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      successMsg.classList.remove('hidden');
-      form.reset();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
     });
+
+    // Inizializzazione
+    renderHeroVideo();
+    renderPortfolio();
   </script>
 </body>
 </html>
